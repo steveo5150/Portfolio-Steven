@@ -25,12 +25,16 @@ rng(0,'twister');
 NumRuns = 3;
 %number of random measurements per trial
 NumIter = 100;
-%name of input file, including what folder it is in, EXCLUDING .wrl
-%extension
-%!!CAUTION!! using an existing filename WILL CORRUPT FILES !!CAUTION!!
+%Source mesh to rotate, including what folder it is in, EXCLUDING the .wrl
+%extension. Read only -- never written to.
+sourcefile = "1Usat/1UcubesimpleUpdate";
+
+%Base name for the rotated copies that wrlrotator_mx writes. These land in
+%generated/ (gitignored) under a DIFFERENT name from the source, so a run can
+%no longer overwrite the input mesh. That is what the old !!CAUTION!! warning
+%here was about -- source and destination used to share a base name.
 global inputfile
-inputfile = "DesignOne\Unnamed-CubeSat"; %might change to just overwrite in wrlrotator
-%!!CAUTION!! using an existing filename WILL CORRUPT FILES !!CAUTION!!
+inputfile = "generated/1Ucube_rot";
 
 %total degrees to be rotated upon, 90 goes from 0-90, 45 goes from 0-45,
 %etc.
@@ -43,16 +47,28 @@ degreeDelta = 1;
 global fileNumber digits
 fileNumber = totalDegrees/degreeDelta
 digits = ceil(log10(fileNumber))
-fin = sprintf("%s.wrl", inputfile);
-fout = inputfile;
 % --- Get script folder ---
-scriptFolder = pwd;
+scriptFolder = fileparts(mfilename('fullpath'));
 
 % --- Input and output files ---
-fin  = char(fullfile(scriptFolder, inputfile + '.wrl'));       % absolute path to input WRL
-fout = char(fullfile(scriptFolder, inputfile)); % absolute path to output WRL
-%creates files for input
+fin  = char(fullfile(scriptFolder, sourcefile + '.wrl')); % absolute path to source WRL
+fout = char(fullfile(scriptFolder, inputfile));           % absolute base path for rotated WRLs
 
+if ~isfile(fin)
+    error('MonteCarlo:missingMesh', 'Source mesh not found: %s', fin);
+end
+
+% wrlrotator_mx opens its outputs with "w" and does not create directories.
+outDir = fileparts(fout);
+if ~isfolder(outDir)
+    mkdir(outDir);
+end
+
+% Hold the ABSOLUTE base path in the global, so runWithPitchYaw below finds the
+% rotated meshes regardless of what pwd happens to be.
+inputfile = string(fout);
+
+%creates the rotated mesh copies the sweep reads back below
 disp(fin)
 wrlrotator_mx(fin,fout,degreeDelta,totalDegrees);
 
@@ -73,7 +89,10 @@ function [results,coeffs] = runWithPitchYaw(Iterations, actual)
         %change file names if you want to model a different shape.
         fileName = sprintf("%s_%0*d.wrl",inputfile, digits, yaw(i)-1);
         %fileName = sprintf("%s.wrl",inputfile);
-        [~, COEFF,~,~] = MAIN(4, 1.212, 2.01, 3.4, pitch(i) * degreeDelta, sideslip, 1200.5, 7800.45, 100000000000, 1000000, 1000000, 1000000, 10000, 0, .93, 65, [], fileName);
+        %NOTE: sideslip used to be passed un-indexed here (the whole 1xIterations
+        %draw instead of this iteration's value), while pitch was indexed. That
+        %fed MAIN an array where it expects a scalar Theta.
+        [~, COEFF,~,~] = MAIN(4, 1.212, 2.01, 3.4, pitch(i) * degreeDelta, sideslip(i) * degreeDelta, 1200.5, 7800.45, 100000000000, 1000000, 1000000, 1000000, 10000, 0, .93, 65, [], fileName);
         totalErr = abs(COEFF - actual) + totalErr;
         results(i) = ((totalErr/i)/actual) * 100;
         coeffs(i) = COEFF;

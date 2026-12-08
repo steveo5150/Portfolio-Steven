@@ -18,7 +18,10 @@
 %4.Obtain averages.
 %
 
-load('storedCoeffData\UPDATEDsimplesat1U.mat');
+% fullfile() instead of a hardcoded '\' so this resolves on Linux and macOS too,
+% and relative to this file rather than to whatever pwd happens to be.
+load(fullfile(fileparts(mfilename('fullpath')), ...
+              'storedCoeffData', 'UPDATEDsimplesat1U.mat'));
 
 %==========Initialize Running Totals==========
 sumofCoeff = 0;
