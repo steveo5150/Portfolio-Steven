@@ -88,7 +88,9 @@ processed. The deliberate choices behind that:
 - **No contact email written into any page**: a `mailto:` on an indexed page
   gets scraped within days. Contact routes through LinkedIn; the résumé PDF
   carries an address for anyone who prefers email.
-- **Pages enables itself.** The deploy job calls `configure-pages` with
-  `enablement: true`, so the site needs no manual repository-settings step. That
-  action needs `pages: write`, which is exactly why it lives in the deploy job
-  and not the build job that runs npm.
+- **Pages has to be enabled once by hand**, under Settings, Pages, Build and
+  deployment, Source, set to "GitHub Actions". This is not automatable: creating
+  a Pages site needs repository administration permission, which a workflow
+  token cannot be granted. `pages: write` authorises deploying to a site that
+  already exists, not creating one. After that one setting, every push to `main`
+  deploys on its own.

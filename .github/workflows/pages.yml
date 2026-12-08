@@ -75,19 +75,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # `enablement: true` turns GitHub Pages on via the API if it is not
-      # already enabled, so the site needs no manual repository-settings step.
+      # ONE-TIME MANUAL PREREQUISITE
       #
-      # This deliberately sits in the deploy job rather than the build job.
-      # configure-pages needs `pages: write`, and the build job is the one that
-      # executes third-party npm code -- giving it write scope to Pages would be
-      # the wrong trade. The site sets its own base path in vite.config.ts, so
-      # the build never needed configure-pages' outputs anyway.
-      - name: Configure Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        with:
-          enablement: true
-
+      # Pages must already be enabled on the repository, with its source set to
+      # "GitHub Actions" (Settings -> Pages -> Build and deployment -> Source).
+      #
+      # This cannot be automated. An earlier version of this workflow tried
+      # actions/configure-pages with `enablement: true`, which calls
+      # POST /repos/{owner}/{repo}/pages to create the site. That endpoint needs
+      # repository ADMINISTRATION permission, which the workflow GITHUB_TOKEN
+      # cannot be granted through `permissions:` at all -- `pages: write`
+      # authorises deploying to an existing site, not creating one. The attempt
+      # failed with "Resource not accessible by integration".
+      #
+      # actions/configure-pages is also not needed here: its main job is
+      # computing a base path for frameworks, and vite.config.ts sets `base`
+      # explicitly. deploy-pages emits its own page_url output, which is what
+      # the environment URL above uses. So the step is simply gone.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
