@@ -14,9 +14,9 @@ function Loading() {
   return (
     <div
       role="status"
-      className="flex min-h-64 items-center justify-center rounded-xl border border-line/80 bg-surface/70"
+      className="flex min-h-64 items-center justify-center border border-[var(--colorChromeShade)] bg-[var(--colorChrome)]"
     >
-      <p className="animate-pulse font-mono text-sm text-slate-400">loading demo…</p>
+      <p className="animate-pulse font-mono text-sm text-[var(--colorMutedText)]">loading demo…</p>
     </div>
   );
 }
@@ -32,10 +32,10 @@ export default function DemoFor({ slug }: { slug: string }) {
         <div className="space-y-10">
           <NoiseFilterLab />
           <div>
-            <h3 className="mb-1 text-xl font-semibold tracking-tight text-white">
+            <h3 className="mb-1 text-xl font-semibold tracking-tight text-[var(--colorInk)]">
               Results from the full pipeline
             </h3>
-            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-slate-400">
+            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-[var(--colorMutedText)]">
               The part that needs GMAT, and therefore cannot run in your browser: real
               propagation, real NRLMSISE-00 truth, and the energy-dissipation density inversion.
               These are committed outputs from a local run.

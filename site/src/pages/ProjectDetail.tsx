@@ -28,16 +28,16 @@ export default function ProjectDetail() {
   return (
     <article className="space-y-16">
       <header>
-        <Link to="/" className="font-mono text-xs text-slate-400 hover:text-accent">
+        <Link to="/" className="termFont text-xs font-bold text-[var(--colorInk)] hover:text-[var(--colorPlum)]">
           ← all work
         </Link>
-        <p className="mt-4 font-mono text-xs uppercase tracking-widest text-accent-dim">
+        <p className="mt-4 font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
           {project.period} · {project.context}
         </p>
-        <h1 className="mt-2 max-w-4xl text-pretty text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <h1 className="mt-2 max-w-4xl text-pretty text-3xl font-bold leading-tight tracking-tight text-[var(--colorInk)] sm:text-4xl lg:text-5xl">
           {project.title}
         </h1>
-        <p className="mt-5 max-w-3xl text-pretty text-lg leading-relaxed text-slate-300">
+        <p className="sunken mt-5 max-w-3xl text-pretty p-4 text-lg leading-relaxed text-[var(--colorBodyText)]">
           {project.tagline}
         </p>
 
@@ -56,10 +56,10 @@ export default function ProjectDetail() {
 
       {/* ----------------------------------------------------------- my role */}
       <Panel className="border-l-4 border-l-accent">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent">
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[var(--colorRoyal)]">
           My role
         </h2>
-        <p className="text-pretty leading-relaxed text-slate-200">{project.role}</p>
+        <p className="text-pretty leading-relaxed text-[var(--colorBodyText)]">{project.role}</p>
       </Panel>
 
       {/* ----------------------------------------------------------- metrics */}
@@ -81,7 +81,7 @@ export default function ProjectDetail() {
             {project.demoTitle ?? 'Demo'}
           </SectionHeading>
           {project.demoNote && (
-            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-slate-400">
+            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-[var(--colorMutedText)]">
               {project.demoNote}
             </p>
           )}
@@ -96,10 +96,10 @@ export default function ProjectDetail() {
         </SectionHeading>
         {project.story.map((s) => (
           <div key={s.heading} className="max-w-3xl">
-            <h3 className="mb-3 text-xl font-semibold tracking-tight text-white">{s.heading}</h3>
-            <div className="space-y-4">
+            <h3 className="mb-3 text-xl font-semibold tracking-tight text-[var(--colorInk)]">{s.heading}</h3>
+            <div className="sunken space-y-4 p-5">
               {s.body.map((para, i) => (
-                <p key={i} className="text-pretty leading-relaxed text-slate-300">
+                <p key={i} className="text-pretty leading-relaxed text-[var(--colorBodyText)]">
                   {para}
                 </p>
               ))}

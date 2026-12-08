@@ -55,7 +55,7 @@ export default function CubeSatViewer({
       // means there is nothing for a reviewer (or a future edit) to get wrong.
       const note = document.createElement('p');
       note.textContent = '3D preview needs WebGL. The computed values below still work.';
-      note.className = 'p-8 text-center text-sm text-slate-400';
+      note.className = 'p-8 text-center text-sm text-[var(--colorMutedText)]';
       host.replaceChildren(note);
       return;
     }

@@ -25,6 +25,7 @@ import {
   AXIS_PROPS,
   GRID_PROPS,
   LEGEND_STYLE,
+  legendLabel,
   LINE_PROPS,
   SERIES,
   TOOLTIP_STYLE,
@@ -152,7 +153,7 @@ export default function NoiseFilterLab() {
       <div className="grid gap-5 lg:grid-cols-5">
         {/* ------------------------------------------------------- controls */}
         <Panel className="lg:col-span-2">
-          <h3 className="mb-4 font-semibold text-white">Simulation parameters</h3>
+          <h3 className="mb-4 font-semibold text-[var(--colorInk)]">Simulation parameters</h3>
 
           <div className="space-y-4">
             <Slider
@@ -192,8 +193,8 @@ export default function NoiseFilterLab() {
               onChange={(v) => set('stepSec', v)}
             />
 
-            <hr className="border-line/70" />
-            <p className="font-mono text-xs uppercase tracking-widest text-accent-dim">
+            <hr className="border-[var(--colorChromeShade)]" />
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
               POD error model
             </p>
             <Slider
@@ -249,8 +250,8 @@ export default function NoiseFilterLab() {
               onChange={(v) => set('ar1', v)}
             />
 
-            <hr className="border-line/70" />
-            <p className="font-mono text-xs uppercase tracking-widest text-accent-dim">
+            <hr className="border-[var(--colorChromeShade)]" />
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
               Filter tuning
             </p>
             <Slider
@@ -286,18 +287,18 @@ export default function NoiseFilterLab() {
               {busy ? PHASE_LABEL[phase] : result ? 'Run again' : 'Run simulation'}
             </Button>
             {!info && !busy && !result && (
-              <p className="text-xs leading-snug text-slate-500">
+              <p className="text-xs leading-snug text-[var(--colorMutedText)]">
                 First run downloads a Python runtime and NumPy (about 25 MB, then browser-cached).
                 Expect 15–25 s once, then well under a second per run.
               </p>
             )}
             {busy && (
-              <p className="animate-pulse font-mono text-xs text-accent">
+              <p className="animate-pulse font-mono text-xs text-[var(--colorRoyal)]">
                 {PHASE_LABEL[phase]} {detail && `· ${detail}`}
               </p>
             )}
             {info && (
-              <p className="font-mono text-xs text-slate-500">
+              <p className="font-mono text-xs text-[var(--colorMutedText)]">
                 Python {info.pythonVersion} · NumPy {info.numpyVersion}
                 {info.colorednoise ? '' : ' · colorednoise unavailable'}
                 {elapsed != null && ` · ${(elapsed / 1000).toFixed(2)}s`}
@@ -331,13 +332,13 @@ export default function NoiseFilterLab() {
                 <p className="text-3xl" aria-hidden="true">
                   📡
                 </p>
-                <p className="mt-3 font-semibold text-slate-200">
+                <p className="mt-3 font-semibold text-[var(--colorBodyText)]">
                   This runs the project&rsquo;s real Python
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--colorMutedText)]">
                   Not a reimplementation: the actual{' '}
-                  <code className="font-mono text-xs text-slate-300">gnssMeasurement.py</code> and{' '}
-                  <code className="font-mono text-xs text-slate-300">noiseFilter.py</code> from the
+                  <code className="font-mono text-xs text-[var(--colorBodyText)]">gnssMeasurement.py</code> and{' '}
+                  <code className="font-mono text-xs text-[var(--colorBodyText)]">noiseFilter.py</code> from the
                   repository, executed under WebAssembly. Press run.
                 </p>
               </div>
@@ -371,12 +372,12 @@ export default function NoiseFilterLab() {
 
               {/* --------------------------------- raw vs filtered over time */}
               <Panel>
-                <h3 className="mb-1 font-semibold text-white">Position error over time</h3>
-                <p className="mb-4 text-sm text-slate-400">
+                <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Position error over time</h3>
+                <p className="mb-4 text-sm text-[var(--colorMutedText)]">
                   Magnitude of the position error against truth, before and after the Kalman
                   filter. Solid is raw measurement, dashed is filtered.
                 </p>
-                <div className="h-64 w-full">
+                <div className="screen h-64 w-full p-2">
                   <ResponsiveContainer>
                     <LineChart data={timeSeries} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
                       <CartesianGrid {...GRID_PROPS} />
@@ -396,7 +397,7 @@ export default function NoiseFilterLab() {
                         formatter={fmtFixed(3, ' m')}
                         labelFormatter={fmtLabel('t = ', 1, ' min')}
                       />
-                      <Legend wrapperStyle={LEGEND_STYLE} />
+                      <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
                       {result.runs.some((r) => r.model === 'pod') && (
                         <>
                           <Line
@@ -452,16 +453,16 @@ export default function NoiseFilterLab() {
                     </p>
                     <dl className="space-y-1 text-sm">
                       <div className="flex justify-between gap-3">
-                        <dt className="text-slate-400">Raw RMS</dt>
-                        <dd className="font-mono text-slate-200">{r.rawRmsM.toFixed(3)} m</dd>
+                        <dt className="text-[var(--colorMutedText)]">Raw RMS</dt>
+                        <dd className="font-mono text-[var(--colorBodyText)]">{r.rawRmsM.toFixed(3)} m</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt className="text-slate-400">Filtered RMS</dt>
-                        <dd className="font-mono text-slate-200">{r.filteredRmsM.toFixed(3)} m</dd>
+                        <dt className="text-[var(--colorMutedText)]">Filtered RMS</dt>
+                        <dd className="font-mono text-[var(--colorBodyText)]">{r.filteredRmsM.toFixed(3)} m</dd>
                       </div>
-                      <div className="flex justify-between gap-3 border-t border-line/70 pt-1">
-                        <dt className="text-slate-300">Improvement</dt>
-                        <dd className="font-mono font-semibold text-white">
+                      <div className="flex justify-between gap-3 border-t border-[var(--colorChromeShade)] pt-1">
+                        <dt className="text-[var(--colorBodyText)]">Improvement</dt>
+                        <dd className="font-mono font-semibold text-[var(--colorInk)]">
                           {r.improvement == null ? '-' : `${r.improvement.toFixed(2)}×`}
                         </dd>
                       </div>
@@ -492,12 +493,12 @@ export default function NoiseFilterLab() {
 
               {/* --------------------------------------------- per-axis RMS */}
               <Panel>
-                <h3 className="mb-1 font-semibold text-white">Error by RIC axis</h3>
-                <p className="mb-4 text-sm text-slate-400">
+                <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Error by RIC axis</h3>
+                <p className="mb-4 text-sm text-[var(--colorMutedText)]">
                   Decomposed into each sample&rsquo;s own radial / cross-track / along-track frame: the same frame the noise was injected in. The along-track asymmetry is the whole
                   point of modelling POD error anisotropically.
                 </p>
-                <div className="h-60 w-full">
+                <div className="screen h-60 w-full p-2">
                   <ResponsiveContainer>
                     <BarChart data={ricBars} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
                       <CartesianGrid {...GRID_PROPS} />
@@ -511,7 +512,7 @@ export default function NoiseFilterLab() {
                         {...TOOLTIP_STYLE}
                         formatter={fmtFixed(3, ' m')}
                       />
-                      <Legend wrapperStyle={LEGEND_STYLE} />
+                      <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
                       {result.runs.map((r) => (
                         <Bar
                           key={`${r.model}-raw`}
@@ -539,16 +540,16 @@ export default function NoiseFilterLab() {
               {/* -------------------------------------------------- spectrum */}
               {spectrum.length > 0 && (
                 <Panel>
-                  <h3 className="mb-1 font-semibold text-white">
+                  <h3 className="mb-1 font-semibold text-[var(--colorInk)]">
                     Along-track error spectrum
                   </h3>
-                  <p className="mb-4 text-sm text-slate-400">
+                  <p className="mb-4 text-sm text-[var(--colorMutedText)]">
                     Log-log amplitude spectrum. This is the view where the two noise models stop
                     looking alike: white noise is flat, pink noise slopes down as 1/f, putting most
                     of its power at the low frequencies an orbit-scale energy measurement cares
                     about most.
                   </p>
-                  <div className="h-56 w-full">
+                  <div className="screen h-56 w-full p-2">
                     <ResponsiveContainer>
                       <LineChart data={spectrum} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
                         <CartesianGrid {...GRID_PROPS} />
@@ -575,7 +576,7 @@ export default function NoiseFilterLab() {
                             `${Number(label).toExponential(2)} Hz`
                           }
                         />
-                        <Legend wrapperStyle={LEGEND_STYLE} />
+                        <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
                         {result.runs.some((r) => r.model === 'pod') && (
                           <Line
                             {...LINE_PROPS}

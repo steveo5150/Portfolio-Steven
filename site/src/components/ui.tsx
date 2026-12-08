@@ -1,29 +1,59 @@
 import type { ReactNode } from 'react';
 
+/*
+  Shared primitives, styled as desktop windows per the retroPortfolio.css
+  style guide (not tracked here; see src/index.css for the ported tokens).
+
+  Everything on the site routes through these, so the window chrome is defined
+  once here rather than repeated across pages. Structure is unchanged from the
+  previous theme: same props, same nesting, same call sites.
+*/
+
+/** Decorative minimise / maximise / close squares. Never announced. */
+function TitleControls() {
+  return (
+    <span className="titleControls" aria-hidden="true">
+      <span className="titleControl">_</span>
+      <span className="titleControl">□</span>
+      <span className="titleControl">×</span>
+    </span>
+  );
+}
+
+/**
+ * A window. With `title` it gets a title bar; `sunken` puts the body on the
+ * white reading surface, which is the default for prose.
+ */
 export function Panel({
   children,
   className = '',
+  title,
+  sunken = true,
   as: Tag = 'div',
 }: {
   children: ReactNode;
   className?: string;
+  title?: string;
+  sunken?: boolean;
   as?: 'div' | 'section' | 'article' | 'aside';
 }) {
   return (
-    <Tag
-      className={`rounded-xl border border-line/80 bg-surface/70 p-5 shadow-lg shadow-black/20 sm:p-6 ${className}`}
-    >
-      {children}
+    <Tag className={`retroWindow ${className}`}>
+      {title && (
+        <div className="titleBar">
+          <span className="titleBarText">{title}</span>
+          <TitleControls />
+        </div>
+      )}
+      <div className={`${sunken ? 'sunken' : ''} ${title ? 'mt-[3px]' : ''} p-4 sm:p-5`}>
+        {children}
+      </div>
     </Tag>
   );
 }
 
 export function Badge({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-line bg-surface-2/80 px-2.5 py-1 font-mono text-xs text-slate-300">
-      {children}
-    </span>
-  );
+  return <span className="tag">{children}</span>;
 }
 
 export function SectionHeading({
@@ -38,18 +68,18 @@ export function SectionHeading({
   return (
     <div className="mb-5">
       {kicker && (
-        <p className="mb-1.5 font-mono text-xs uppercase tracking-widest text-accent-dim">
+        <p className="termFont mb-1 text-sm uppercase tracking-widest text-[var(--colorInk)]">
           {kicker}
         </p>
       )}
-      <h2 id={id} className="text-pretty text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+      <h2 id={id} className="sectionHeading text-pretty text-2xl sm:text-3xl">
         {children}
       </h2>
     </div>
   );
 }
 
-/** A single headline number. Label above, value large, optional footnote. */
+/** A single headline number, shown as a small sunken readout. */
 export function MetricTile({
   label,
   value,
@@ -60,18 +90,25 @@ export function MetricTile({
   note?: string;
 }) {
   return (
-    <div className="rounded-lg border border-line/70 bg-surface-2/50 p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-1 font-mono text-xl font-semibold text-white sm:text-2xl">{value}</p>
-      {note && <p className="mt-1 text-xs leading-snug text-slate-400">{note}</p>}
+    <div className="retroWindow">
+      <div className="sunken p-3">
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--colorMutedText)]">
+          {label}
+        </p>
+        <p className="termFont mt-1 text-xl font-bold text-[var(--colorInk)] sm:text-2xl">
+          {value}
+        </p>
+        {note && (
+          <p className="mt-1 text-xs leading-snug text-[var(--colorMutedText)]">{note}</p>
+        )}
+      </div>
     </div>
   );
 }
 
 /**
- * A plainly-worded caveat box. Used for "what this demo does not do" and for
- * each project's limitations. These exist because a reviewer trusts a project
- * more when it is honest about its edges, not less.
+ * A plainly-worded caveat, shown as a system dialog. These exist because a
+ * reviewer trusts a project more when it is honest about its edges.
  */
 export function Caveat({
   title = 'Worth knowing',
@@ -81,12 +118,19 @@ export function Caveat({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-warm/30 bg-warm/5 p-4">
-      <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-warm">
-        <span aria-hidden="true">⚠</span>
-        {title}
-      </p>
-      <div className="space-y-1.5 text-sm leading-relaxed text-slate-300">{children}</div>
+    <div className="retroWindow">
+      <div className="titleBar">
+        <span className="titleBarText">{title}</span>
+        <TitleControls />
+      </div>
+      <div className="sunken mt-[3px] flex gap-3 p-4">
+        <span aria-hidden="true" className="shrink-0 text-2xl leading-none">
+          ⚠
+        </span>
+        <div className="space-y-2 text-sm leading-relaxed text-[var(--colorBodyText)]">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
@@ -97,7 +141,7 @@ export function ExternalLink({ href, children }: { href: string; children: React
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+      className="font-bold text-[var(--colorRoyal)] underline underline-offset-2 hover:text-[var(--colorPlum)]"
     >
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
@@ -131,12 +175,12 @@ export function Slider({
   return (
     <div className={disabled ? 'opacity-50' : undefined}>
       <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-medium text-slate-200">
+        <label htmlFor={id} className="text-sm font-bold text-[var(--colorBodyText)]">
           {label}
         </label>
-        <span className="font-mono text-sm text-accent">
+        <span className="termFont text-sm font-bold text-[var(--colorRoyal)]">
           {Number.isInteger(step) ? value : value.toFixed(step < 0.01 ? 3 : 2)}
-          {unit && <span className="ml-0.5 text-slate-400">{unit}</span>}
+          {unit && <span className="ml-0.5 text-[var(--colorMutedText)]">{unit}</span>}
         </span>
       </div>
       <input
@@ -149,7 +193,9 @@ export function Slider({
         disabled={disabled}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
       />
-      {hint && <p className="-mt-1 text-xs leading-snug text-slate-500">{hint}</p>}
+      {hint && (
+        <p className="-mt-1 text-xs leading-snug text-[var(--colorMutedText)]">{hint}</p>
+      )}
     </div>
   );
 }
@@ -174,13 +220,15 @@ export function Toggle({
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.currentTarget.checked)}
-          className="size-4 rounded border-line bg-surface-2 accent-accent"
+          className="size-4"
         />
-        <label htmlFor={id} className="text-sm font-medium text-slate-200">
+        <label htmlFor={id} className="text-sm font-bold text-[var(--colorBodyText)]">
           {label}
         </label>
       </div>
-      {hint && <p className="mt-0.5 pl-7 text-xs leading-snug text-slate-500">{hint}</p>}
+      {hint && (
+        <p className="mt-0.5 pl-7 text-xs leading-snug text-[var(--colorMutedText)]">{hint}</p>
+      )}
     </div>
   );
 }
@@ -198,16 +246,13 @@ export function Button({
   variant?: 'primary' | 'ghost';
   type?: 'button' | 'submit';
 }) {
-  const styles =
-    variant === 'primary'
-      ? 'bg-accent text-ink hover:bg-white disabled:bg-surface-3 disabled:text-slate-500'
-      : 'border border-line bg-surface-2/60 text-slate-200 hover:bg-surface-3 disabled:text-slate-500';
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed ${styles}`}
+      className="retroButton"
+      data-variant={variant}
     >
       {children}
     </button>

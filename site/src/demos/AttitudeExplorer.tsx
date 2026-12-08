@@ -26,6 +26,7 @@ import {
   CONTEXT,
   GRID_PROPS,
   LEGEND_STYLE,
+  legendLabel,
   LINE_PROPS,
   SERIES,
   TOOLTIP_STYLE,
@@ -186,24 +187,27 @@ export default function AttitudeExplorer() {
       <div className="grid gap-5 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
           <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h3 className="font-semibold text-white">Generated body</h3>
-            <p className="font-mono text-xs text-slate-500">{mesh.triCount} triangles</p>
+            <h3 className="font-semibold text-[var(--colorInk)]">Generated body</h3>
+            <p className="font-mono text-xs text-[var(--colorMutedText)]">{mesh.triCount} triangles</p>
           </div>
-          <div className="overflow-hidden rounded-lg bg-ink/60">
+          <div className="screen overflow-hidden p-1">
             <CubeSatViewer mesh={mesh} flow={flow} className="h-72 sm:h-80" />
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-slate-400">
-            <span className="font-semibold" style={{ color: SERIES[0] }}>
-              Blue faces
-            </span>{' '}
+          <p className="mt-3 text-xs leading-relaxed text-[var(--colorMutedText)]">
+            <span
+              aria-hidden="true"
+              className="mr-1 inline-block size-3 translate-y-px border border-[var(--colorChromeShade)]"
+              style={{ background: SERIES[0] }}
+            />
+            <span className="font-semibold text-[var(--colorBodyText)]">Blue faces</span>{' '}
             are windward: exactly the triangles the projected-area sum counts.{' '}
-            <span className="font-semibold text-slate-300">Grey faces</span> are leeward and
+            <span className="font-semibold text-[var(--colorBodyText)]">Grey faces</span> are leeward and
             skipped. The arrow is the oncoming flow. Drag to orbit the camera; scroll to zoom.
           </p>
         </Panel>
 
         <Panel className="lg:col-span-2">
-          <h3 className="mb-4 font-semibold text-white">Attitude</h3>
+          <h3 className="mb-4 font-semibold text-[var(--colorInk)]">Attitude</h3>
           <div className="space-y-4">
             <Slider label="Pitch" value={pitch} min={0} max={360} unit="°" onChange={setPitch} />
             <Slider label="Yaw" value={yaw} min={0} max={360} unit="°" onChange={setYaw} />
@@ -215,7 +219,7 @@ export default function AttitudeExplorer() {
               unit="°"
               onChange={setSideslip}
             />
-            <hr className="border-line/70" />
+            <hr className="border-[var(--colorChromeShade)]" />
             <Slider
               label="Altitude"
               value={altitude}
@@ -235,7 +239,7 @@ export default function AttitudeExplorer() {
               onChange={setAccommodation}
               hint="1 = gas re-emitted at wall temperature; 0 = retains incident energy."
             />
-            <hr className="border-line/70" />
+            <hr className="border-[var(--colorChromeShade)]" />
             <Slider
               label="Body size"
               value={units}
@@ -287,13 +291,13 @@ export default function AttitudeExplorer() {
 
       {/* -------------------------------------------------------- yaw sweep */}
       <Panel>
-        <h3 className="mb-1 font-semibold text-white">Projected area across a yaw sweep</h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Projected area across a yaw sweep</h3>
+        <p className="mb-4 text-sm text-[var(--colorMutedText)]">
           At the current pitch and sideslip. The flat line is the equal-volume sphere, whose
           projected area is the same from every direction, which is exactly why a sphere is the
           convenient baseline, and why a box is not.
         </p>
-        <div className="h-56 w-full">
+        <div className="screen h-56 w-full p-2">
           <ResponsiveContainer>
             <ComposedChart data={sweep} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
               <CartesianGrid {...GRID_PROPS} />
@@ -314,7 +318,7 @@ export default function AttitudeExplorer() {
                 formatter={fmtFixed(5, ' m²')}
                 labelFormatter={fmtLabel('yaw ', 0, '°')}
               />
-              <Legend wrapperStyle={LEGEND_STYLE} />
+              <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
               <Line
                 {...LINE_PROPS}
                 name="CubeSat"
@@ -338,18 +342,18 @@ export default function AttitudeExplorer() {
       {/* ----------------------------------------------------- Monte Carlo */}
       <Panel>
         <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-semibold text-white">
+          <h3 className="font-semibold text-[var(--colorInk)]">
             The actual research question, computed live
           </h3>
           <Button onClick={runMonteCarlo} disabled={mcRunning}>
             {mcRunning ? 'Running…' : mc ? 'Re-run study' : 'Run Monte Carlo study'}
           </Button>
         </div>
-        <p className="mb-4 max-w-3xl text-sm leading-relaxed text-slate-400">
+        <p className="mb-4 max-w-3xl text-sm leading-relaxed text-[var(--colorMutedText)]">
           How much error do you incur by approximating this CubeSat as a sphere? Three trials of 150
           random attitudes each, drawn independently across all three rotational axes, tracking the
           running mean absolute percent error against the equal-volume sphere. Same methodology as{' '}
-          <code className="font-mono text-xs text-slate-300">MonteCarlo.m</code>, seeded so it is
+          <code className="font-mono text-xs text-[var(--colorBodyText)]">MonteCarlo.m</code>, seeded so it is
           reproducible.
         </p>
 
@@ -372,7 +376,7 @@ export default function AttitudeExplorer() {
                 note={deployables ? 'panels dominate the variation' : 'bare bus'}
               />
             </div>
-            <div className="h-64 w-full">
+            <div className="screen h-64 w-full p-2">
               <ResponsiveContainer>
                 <ComposedChart data={mc} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
                   <CartesianGrid {...GRID_PROPS} />
@@ -391,7 +395,7 @@ export default function AttitudeExplorer() {
                     formatter={fmtFixed(2, '%')}
                     labelFormatter={fmtLabel('after ', 0, ' draws')}
                   />
-                  <Legend wrapperStyle={LEGEND_STYLE} />
+                  <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
                   {/* Band first so the mean draws on top of it. */}
                   <Area
                     name="mean ± 1σ"
@@ -438,8 +442,8 @@ export default function AttitudeExplorer() {
             </div>
           </>
         ) : (
-          <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-line bg-surface-2/30">
-            <p className="text-sm text-slate-500">
+          <div className="flex h-48 items-center justify-center border border-dashed border-[var(--colorChromeShade)] bg-white">
+            <p className="text-sm text-[var(--colorMutedText)]">
               {mcRunning ? 'Drawing attitudes…' : 'Press run; it takes about a second.'}
             </p>
           </div>

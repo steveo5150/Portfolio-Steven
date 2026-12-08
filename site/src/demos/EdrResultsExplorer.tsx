@@ -21,6 +21,7 @@ import {
   GRID_PROPS,
   INK,
   LEGEND_STYLE,
+  legendLabel,
   LINE_PROPS,
   SERIES,
   TOOLTIP_STYLE,
@@ -89,7 +90,7 @@ export default function EdrResultsExplorer() {
   if (!data) {
     return (
       <Panel className="flex min-h-48 items-center justify-center">
-        <p className="animate-pulse font-mono text-sm text-slate-400">loading run data…</p>
+        <p className="animate-pulse font-mono text-sm text-[var(--colorMutedText)]">loading run data…</p>
       </Panel>
     );
   }
@@ -138,14 +139,14 @@ export default function EdrResultsExplorer() {
 
       {/* --------------------------------------------- truth vs estimate */}
       <Panel>
-        <h3 className="mb-1 font-semibold text-white">Estimated vs true density</h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Estimated vs true density</h3>
+        <p className="mb-4 text-sm text-[var(--colorMutedText)]">
           One Monte Carlo trial, per density span, over a 6-hour arc. Truth is GMAT&rsquo;s own
           NRLMSISE-00 output; the estimate comes from inverting the drag energy loss. Note the
           vertical scale; these are densities around 10⁻¹² kg/m³, about a quadrillionth of sea
           level.
         </p>
-        <div className="h-64 w-full">
+        <div className="screen h-64 w-full p-2">
           <ResponsiveContainer>
             <LineChart data={truthVsEst} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
               <CartesianGrid {...GRID_PROPS} />
@@ -161,7 +162,7 @@ export default function EdrResultsExplorer() {
                 formatter={fmtSci(3, ' kg/m³')}
                 labelFormatter={fmtLabel('t = ', 0, ' min')}
               />
-              <Legend wrapperStyle={LEGEND_STYLE} />
+              <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
               <ReferenceLine y={0} stroke={INK.axis} />
               <Line
                 {...LINE_PROPS}
@@ -186,14 +187,14 @@ export default function EdrResultsExplorer() {
 
       {/* ------------------------------------------------- per-span error */}
       <Panel>
-        <h3 className="mb-1 font-semibold text-white">Signed error by span</h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Signed error by span</h3>
+        <p className="mb-4 text-sm text-[var(--colorMutedText)]">
           Same trial. Bars below the line are under-estimates, above are over-estimates. The error
           is roughly symmetric about zero rather than biased one way, which is what you want to
           see; it says the noise is scattering the estimate, not that the model is systematically
           wrong.
         </p>
-        <div className="h-56 w-full">
+        <div className="screen h-56 w-full p-2">
           <ResponsiveContainer>
             <BarChart data={spanErrors} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
               <CartesianGrid {...GRID_PROPS} />
@@ -216,7 +217,7 @@ export default function EdrResultsExplorer() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-[var(--colorMutedText)]">
           Blue = under-estimate, red = over-estimate. Colour encodes sign only; the bar length is
           the quantity.
         </p>
@@ -224,10 +225,10 @@ export default function EdrResultsExplorer() {
 
       {/* ---------------------------------------- paired-seed comparison */}
       <Panel>
-        <h3 className="mb-1 font-semibold text-white">
+        <h3 className="mb-1 font-semibold text-[var(--colorInk)]">
           Which noise model you assume changes the answer
         </h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <p className="mb-4 text-sm text-[var(--colorMutedText)]">
           Ten trials, each run <em>twice from the same seed</em>: once with simple isotropic
           Gaussian error, once with the realistic POD model (anisotropic, AR(1)-correlated, pink
           along-track). Because the seed is shared, the difference between the two bars in a pair is
@@ -242,14 +243,14 @@ export default function EdrResultsExplorer() {
           />
           <MetricTile label="POD / pink" value={`${pinkPct.toFixed(1)}%`} note="mean over 10 trials" />
         </div>
-        <div className="h-64 w-full">
+        <div className="screen h-64 w-full p-2">
           <ResponsiveContainer>
             <BarChart data={paired} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
               <CartesianGrid {...GRID_PROPS} />
               <XAxis dataKey="trial" {...AXIS_PROPS} label={axisLabel('trial', 'x')} />
               <YAxis {...AXIS_PROPS} width={60} tickFormatter={tickFixed(0, '%')} />
               <Tooltip {...TOOLTIP_STYLE} formatter={fmtFixed(1, '%')} labelFormatter={fmtLabel('trial ', 0)} />
-              <Legend wrapperStyle={LEGEND_STYLE} />
+              <Legend wrapperStyle={LEGEND_STYLE} formatter={legendLabel} />
               <ReferenceLine y={0} stroke={INK.axis} />
               <Bar dataKey="gaussian" name="Isotropic Gaussian" fill={SERIES[1]} radius={[0, 0, 4, 4]} />
               <Bar dataKey="pink" name="POD / pink" fill={SERIES[0]} radius={[0, 0, 4, 4]} />

@@ -55,7 +55,7 @@ export default function GameShowcase() {
       <Panel>
         {WEBGL_BUILD ? (
           playing ? (
-            <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+            <div className="aspect-video w-full overflow-hidden bg-black">
               {/*
                 Same-origin iframe. A sandbox attribute is of limited value here
                 (allow-scripts + allow-same-origin together negates it), and
@@ -71,17 +71,17 @@ export default function GameShowcase() {
               />
             </div>
           ) : (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-lg border border-line bg-ink/60">
-              <p className="max-w-md px-6 text-center text-sm leading-relaxed text-slate-300">
+            <div className="flex aspect-video w-full flex-col items-center justify-center gap-4 border border-[var(--colorChromeShade)] bg-[var(--colorScreen)]">
+              <p className="max-w-md px-6 text-center text-sm leading-relaxed text-[var(--colorBodyText)]">
                 Loads a Unity WebGL build of roughly 15–30&nbsp;MB. Mouse look needs pointer
                 lock, so it starts on a click rather than on page load.
               </p>
               <Button onClick={() => setPlaying(true)}>Load and play</Button>
-              <p className="text-xs text-slate-500">WASD · mouse · space ×2 · shift dash · 1/2 weapons</p>
+              <p className="text-xs text-[var(--colorMutedText)]">WASD · mouse · space ×2 · shift dash · 1/2 weapons</p>
             </div>
           )
         ) : GAMEPLAY_VIDEO ? (
-          <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+          <div className="aspect-video w-full overflow-hidden bg-black">
             <video
               className="size-full"
               controls
@@ -93,12 +93,12 @@ export default function GameShowcase() {
             </video>
           </div>
         ) : (
-          <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-line bg-surface-2/30 px-6 text-center">
+          <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 border border-dashed border-[var(--colorChromeShade)] bg-white px-6 text-center">
             <p className="text-3xl" aria-hidden="true">
               🎮
             </p>
-            <p className="font-semibold text-slate-200">Gameplay capture coming soon</p>
-            <p className="max-w-lg text-sm leading-relaxed text-slate-400">
+            <p className="font-semibold text-[var(--colorBodyText)]">Gameplay capture coming soon</p>
+            <p className="max-w-lg text-sm leading-relaxed text-[var(--colorMutedText)]">
               The code walkthrough below covers the combat systems in the meantime.
             </p>
           </div>
@@ -106,22 +106,22 @@ export default function GameShowcase() {
       </Panel>
 
       <Panel>
-        <h3 className="mb-1 font-semibold text-white">Where to look in the code</h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <h3 className="mb-1 font-semibold text-[var(--colorInk)]">Where to look in the code</h3>
+        <p className="mb-4 text-sm text-[var(--colorMutedText)]">
           All paths relative to{' '}
-          <code className="font-mono text-xs text-slate-300">
+          <code className="font-mono text-xs text-[var(--colorBodyText)]">
             Game-Project/Assets/_Unity Essentials/Scripts/
           </code>
           .
         </p>
         <ul className="space-y-3">
           {CODE_NOTES.map((n) => (
-            <li key={n.file} className="border-l-2 border-line pl-4">
-              <p className="font-mono text-xs text-good">
+            <li key={n.file} className="border-l-2 border-[var(--colorChromeShade)] pl-4">
+              <p className="font-mono text-xs text-[var(--colorRoyal)]">
                 {n.file}
-                <span className="ml-2 text-slate-500">:{n.lines}</span>
+                <span className="ml-2 text-[var(--colorMutedText)]">:{n.lines}</span>
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-300">{n.what}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--colorBodyText)]">{n.what}</p>
             </li>
           ))}
         </ul>
@@ -130,7 +130,7 @@ export default function GameShowcase() {
             href={repoFileUrl('Game-Project/Assets/_Unity%20Essentials/Scripts')}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+            className="font-medium text-[var(--colorRoyal)] underline decoration-[var(--colorRoyal)] underline-offset-2 hover:decoration-[var(--colorPlum)]"
           >
             Browse all 13 scripts on GitHub
           </a>

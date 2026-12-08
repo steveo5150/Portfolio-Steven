@@ -40,13 +40,13 @@ export default function About() {
   return (
     <div className="space-y-16">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">About</h1>
-        <p className="mt-2 font-mono text-sm text-slate-400">{PROFILE.location}</p>
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--colorInk)] sm:text-4xl">About</h1>
+        <p className="mt-2 font-mono text-sm text-[var(--colorMutedText)]">{PROFILE.location}</p>
       </header>
 
-      <section className="max-w-3xl space-y-4">
+      <section className="sunken max-w-3xl space-y-4 p-5">
         {PROFILE.about.map((para, i) => (
-          <p key={i} className="text-pretty leading-relaxed text-slate-300">
+          <p key={i} className="text-pretty leading-relaxed text-[var(--colorBodyText)]">
             {para}
           </p>
         ))}
@@ -56,18 +56,18 @@ export default function About() {
         <SectionHeading id="skills" kicker="Toolkit">
           What I work with
         </SectionHeading>
-        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-slate-400">
+        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-[var(--colorMutedText)]">
           Limited to things I would be comfortable being questioned about in an interview.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {SKILLS.map((s) => (
             <Panel key={s.group}>
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--colorRoyal)]">
                 {s.group}
               </h3>
-              <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-slate-300">
+              <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-[var(--colorBodyText)]">
                 {s.items.map((i) => (
-                  <li key={i} className="after:ml-3 after:text-slate-600 after:content-['·'] last:after:content-['']">
+                  <li key={i} className="after:ml-3 after:text-[var(--colorMutedText)] after:content-['·'] last:after:content-['']">
                     {i}
                   </li>
                 ))}
@@ -82,7 +82,7 @@ export default function About() {
           Contact
         </SectionHeading>
         <div className="max-w-2xl space-y-4">
-          <p className="leading-relaxed text-slate-300">
+          <p className="leading-relaxed text-[var(--colorBodyText)]">
             There is deliberately no email address written on this page: a mailto link on an
             indexed page gets scraped within days. LinkedIn is the most reliable way to reach me;
             my résumé carries an email if you prefer that.
@@ -92,7 +92,7 @@ export default function About() {
               href={PROFILE.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-surface-3"
+              className="retroButton"
             >
               GitHub
             </a>
@@ -101,7 +101,7 @@ export default function About() {
                 href={PROFILE.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white"
+                className="retroButton glowButton"
               >
                 LinkedIn
               </a>
@@ -109,7 +109,7 @@ export default function About() {
             {hasLink(PROFILE.links.resume) && (
               <a
                 href={PROFILE.links.resume}
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-surface-3"
+                className="retroButton"
               >
                 Résumé (PDF)
               </a>
@@ -122,7 +122,7 @@ export default function About() {
         <SectionHeading id="site" kicker="Meta">
           About this site
         </SectionHeading>
-        <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-slate-300">
+        <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-[var(--colorBodyText)]">
           <p>
             Static React, built with Vite and deployed to GitHub Pages by a GitHub Actions workflow.
             No backend, no database, no analytics, no cookies, no third-party trackers, which means

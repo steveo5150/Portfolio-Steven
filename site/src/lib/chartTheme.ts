@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+
 /**
  * Chart color and mark tokens. Single source of truth for every chart on the
  * site, so the demos read as one system.
@@ -163,3 +165,16 @@ export const axisLabel = (value: string, axis: 'x' | 'y') =>
       } as const);
 
 export const LEGEND_STYLE = { fontSize: 12, color: INK.secondary } as const;
+
+/*
+  Recharts paints each legend label in that series' own colour by default. On
+  the dark screen the orange slot lands at 4.38:1 against #131b35, just under
+  the 4.5:1 floor for small text -- and colour-as-text is the wrong encoding
+  anyway: the swatch beside the label already carries identity, so the text
+  should wear a text token. Pass this as the Legend's `formatter`.
+
+  This file is .ts, not .tsx, so the element is built with createElement
+  rather than JSX.
+*/
+export const legendLabel = (value: unknown) =>
+  createElement('span', { style: { color: INK.secondary } }, String(value ?? ''));

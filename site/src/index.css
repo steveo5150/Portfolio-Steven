@@ -1,95 +1,383 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens. Tailwind v4 reads these straight off @theme, so e.g.
-  --color-accent becomes bg-accent / text-accent / border-accent.
+================================================================================
+  Portfolio theme: a late-1990s / 2000s desktop-web interface.
 
-  Fonts are a system stack on purpose: no webfont request, no third-party
-  origin, and font-src 'self' in the CSP stays trivially satisfiable.
+  Ported from retroPortfolio.css, the style guide this theme follows. That
+  document is not tracked in this repository, so the values below are the
+  authoritative copy: colours, bevel recipes and the stated WCAG ratios all
+  come from its section 04. Where this file departs from the guide, the reason is
+  written next to the departure.
+
+  Two layers, deliberately:
+
+    1. The guide's own camelCase custom properties (--colorChrome, --bevelRaised
+       and so on), used by the hand-written component classes below.
+    2. Tailwind v4 @theme tokens mapped onto those same values, so the utility
+       classes already scattered across the components keep resolving instead of
+       needing a 200-site rewrite.
+
+  FONTS
+  The guide asks for Pixelify Sans and VT323 from Google Fonts. We deliberately
+  load no webfonts: it keeps font-src 'self' and the "no third-party requests"
+  property intact, and the guide's own stacks already declare fallbacks.
+  --fontPixel points at the body stack rather than Courier so headings stay
+  legible. To adopt the real fonts later, self-host the woff2 files and change
+  these two lines only.
+================================================================================
+*/
+
+:root {
+  /* ---- Sky and desktop --------------------------------------------------- */
+  --colorSky: #52aee8;
+  --colorSkyPage: #57b6f2;
+  --colorSkyBannerTop: #3f9fe6;
+  --colorSkyBannerBottom: #63d0f8;
+
+  /* ---- Brand blues ------------------------------------------------------- */
+  --colorRoyal: #1004e8; /* panels, links. White on it: 9.5:1 */
+  --colorNavy: #0a246a; /* title bar start. White on it: 14.3:1 */
+  --colorTitleEnd: #1f66c9; /* title bar end. White on it: 5.5:1 */
+  --colorInk: #050a4a; /* headline ink. On white: 18.3:1 */
+
+  /* ---- System chrome ----------------------------------------------------- */
+  --colorChrome: #c3c3c3; /* window grey. Black on it: 11.9:1 */
+  --colorChromeHover: #d4d4d4;
+  --colorChromeLight: #dfdfdf;
+  --colorChromeShade: #808080;
+  --colorBlack: #000000;
+  --colorWhite: #ffffff;
+  --colorBodyText: #111111; /* on white: 18.9:1 */
+  --colorMutedText: #333333; /* on chrome: 7.2:1 */
+  --colorTagFill: #e4e4e4;
+
+  /* ---- Accents ----------------------------------------------------------- */
+  --colorGold: #ffe45c;
+  --colorPink: #ffc6f4;
+  --colorPlum: #8a0f8f; /* link hover. On white: 8.3:1 */
+  --colorPhosphor: #5dff8a; /* demo screens. On black: 16.1:1 */
+
+  /* ---- Demo screens -------------------------------------------------------
+     Not in the guide's palette. These are the surface the charts and the 3D
+     viewport were validated against, kept so the series colours stay correct
+     inside their bezels. See lib/chartTheme.ts. */
+  --colorScreen: #131b35;
+  --colorScreenDeep: #0b1020;
+
+  /* ---- Typography -------------------------------------------------------- */
+  --fontBody: Verdana, Tahoma, 'DejaVu Sans', sans-serif;
+  --fontPixel: Verdana, Tahoma, 'DejaVu Sans', sans-serif;
+  --fontTerminal: ui-monospace, 'Courier New', monospace;
+
+  --leadingTight: 1.15;
+  --leadingBody: 1.7;
+  --leadingCard: 1.6;
+
+  --touchTarget: 44px;
+
+  /* ---- Depth: light comes from the top left ------------------------------ */
+  --bevelRaised:
+    inset -1px -1px 0 var(--colorBlack), inset 1px 1px 0 var(--colorWhite),
+    inset -2px -2px 0 var(--colorChromeShade), inset 2px 2px 0 var(--colorChromeLight);
+  --bevelPressed:
+    inset 1px 1px 0 var(--colorBlack), inset -1px -1px 0 var(--colorWhite),
+    inset 2px 2px 0 var(--colorChromeShade);
+  --bevelSunken:
+    inset 1px 1px 0 var(--colorChromeShade), inset -1px -1px 0 var(--colorWhite),
+    inset 2px 2px 0 var(--colorBlack), inset -2px -2px 0 var(--colorChromeLight);
+  --dropShadow: 6px 6px 0 rgba(5, 10, 74, 0.28);
+}
+
+/*
+  Tailwind tokens mapped onto the palette above. Names are kept from the old
+  dark theme on purpose so existing utilities keep working, but their MEANING
+  has flipped: `ink` was the darkest background and is now the darkest text.
 */
 @theme {
-  --color-ink: #050810;
-  --color-surface: #0b1020;
-  --color-surface-2: #131b35;
-  --color-surface-3: #1c2647;
-  --color-line: #27325c;
+  --color-ink: #050a4a;
+  --color-surface: #c3c3c3;
+  --color-surface-2: #dfdfdf;
+  --color-surface-3: #ffffff;
+  --color-line: #808080;
 
-  --color-accent: #4cc9f0;
-  --color-accent-dim: #2a8fb0;
-  --color-warm: #f2a65a;
-  --color-good: #58d68d;
-  --color-bad: #ef6f6c;
+  --color-accent: #1004e8;
+  --color-accent-dim: #0a246a;
+  --color-warm: #8a4b00;
+  --color-good: #116b2e;
+  --color-bad: #a3121f;
 
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
-    Arial, sans-serif;
-  --font-mono:
-    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas,
-    'Liberation Mono', monospace;
+  --color-screen: #131b35;
+  --color-screen-deep: #0b1020;
+
+  --font-sans: Verdana, Tahoma, 'DejaVu Sans', sans-serif;
+  --font-mono: ui-monospace, 'Courier New', monospace;
 }
 
-html {
-  background-color: var(--color-ink);
-}
+/* ============================================================ base elements */
 
-body {
-  min-height: 100dvh;
-  background-color: var(--color-ink);
-  font-family: var(--font-sans);
-  /* No horizontal page scroll at phone width, ever. */
-  overflow-x: hidden;
-}
+/*
+  These element rules MUST sit in @layer base. Tailwind puts its utilities in
+  @layer utilities, and in the cascade an UNLAYERED rule beats any layered one
+  regardless of specificity -- so an unlayered `a { color: ... }` silently
+  overrode every text-colour utility applied to a link.
+*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--colorSky);
+  }
 
-/* Respect users who ask for less motion. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--fontBody);
+    color: var(--colorBodyText);
+    overflow-x: hidden;
+  }
+
+  a {
+    color: var(--colorRoyal);
+  }
+
+  a:hover {
+    color: var(--colorPlum);
+  }
+
+  img,
+  svg {
+    max-width: 100%;
   }
 }
 
-/* Visible keyboard focus everywhere; never remove it. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+/* The tiled pixel sky. Applied to <body> rather than a wrapper div so the
+   wallpaper covers the full scroll height without a layout change. */
+.skyDesktop {
+  background-color: var(--colorSky);
+  background-image: url('./assets/pixelClouds.svg');
+  background-size: 260px 200px;
 }
 
-/* Skip link, revealed only on focus. */
+
+.pixelFont {
+  font-family: var(--fontPixel);
+}
+
+.termFont {
+  font-family: var(--fontTerminal);
+}
+
+/* ============================================================ window system */
+
+/*
+  Anatomy: .retroWindow > .titleBar + body
+  The body is either .sunken (white, for reading) or bare chrome (for controls).
+  Square corners and hard offset shadows; no blur and no radius anywhere.
+*/
+.retroWindow {
+  background: var(--colorChrome);
+  padding: 4px;
+  box-shadow: var(--bevelRaised), var(--dropShadow);
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, var(--colorNavy), var(--colorTitleEnd));
+  color: var(--colorWhite);
+  font-family: var(--fontPixel);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.titleBarText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Decorative minimise / maximise / close squares. Always aria-hidden. */
+.titleControls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.titleControl {
+  width: 18px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--colorChrome);
+  color: var(--colorBlack);
+  font-family: var(--fontTerminal);
+  font-size: 11px;
+  line-height: 1;
+  box-shadow:
+    inset -1px -1px 0 var(--colorBlack),
+    inset 1px 1px 0 var(--colorWhite),
+    inset -2px -2px 0 var(--colorChromeShade);
+}
+
+/* Inset white surface: document bodies, readouts, the reading areas. */
+.sunken {
+  background: var(--colorWhite);
+  box-shadow: var(--bevelSunken);
+}
+
+/* A dark inset surface. Used for the demo viewports, so the chart palette
+   validated against #131b35 stays correct inside the light theme. */
+.screen {
+  background: var(--colorScreen);
+  color: #f1f5f9;
+  box-shadow: var(--bevelSunken);
+}
+
+.windowBody {
+  margin-top: 3px;
+  padding: 20px;
+}
+
+.statusLine {
+  padding: 3px 6px;
+  font-family: var(--fontTerminal);
+  font-size: 15px;
+  color: var(--colorMutedText);
+}
+
+/* ================================================================== controls */
+
+.retroButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touchTarget);
+  padding: 0 18px;
+  border: 0;
+  cursor: pointer;
+  background: var(--colorChrome);
+  color: var(--colorBlack);
+  font-family: var(--fontPixel);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--bevelRaised);
+}
+
+a.retroButton,
+a.retroButton:hover {
+  color: var(--colorBlack);
+}
+
+.retroButton:hover {
+  background: var(--colorChromeHover);
+}
+
+.retroButton:active {
+  box-shadow: var(--bevelPressed);
+}
+
+.retroButton[aria-pressed='true'] {
+  background: var(--colorWhite);
+  box-shadow: var(--bevelPressed);
+}
+
+.retroButton:disabled {
+  color: var(--colorChromeShade);
+  text-shadow: 1px 1px 0 var(--colorWhite);
+  cursor: not-allowed;
+  box-shadow: var(--bevelRaised);
+}
+
+/* The single primary call to action. Once per page. */
+a.glowButton,
+a.glowButton:hover {
+  background: linear-gradient(
+    135deg,
+    var(--colorPink) 0%,
+    var(--colorWhite) 30%,
+    var(--colorWhite) 70%,
+    var(--colorPink) 100%
+  );
+  color: var(--colorRoyal); /* 9.5:1 on white, 6.6:1 on pink */
+  font-weight: 700;
+  text-decoration: underline;
+  border: 2px dotted #6a6a6a;
+  box-shadow: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--colorChromeShade);
+  background: var(--colorTagFill);
+  color: var(--colorBlack);
+  font-family: var(--fontTerminal);
+  font-size: 14px;
+}
+
+/* ================================================================== headings */
+
+/* White pixel heading placed directly on the sky. White on sky alone is only
+   2.5:1, so the navy outline is what carries legibility, not decoration. */
+.sectionHeading {
+  margin: 0;
+  font-family: var(--fontPixel);
+  font-weight: 700;
+  color: var(--colorWhite);
+  text-shadow:
+    -2px 0 0 var(--colorInk),
+    2px 0 0 var(--colorInk),
+    0 -2px 0 var(--colorInk),
+    0 2px 0 var(--colorInk),
+    4px 4px 0 var(--colorInk);
+}
+
+/* ============================================================= accessibility */
+
+/* The dotted focus rectangle of old desktop software. */
+:focus-visible {
+  outline: 2px dotted var(--colorBlack);
+  outline-offset: -4px;
+}
+
+/* On dark surfaces the outline turns gold so it stays visible. */
+.titleBar :focus-visible,
+.screen :focus-visible,
+.royalPanel :focus-visible {
+  outline-color: var(--colorGold);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 100;
+  /* White even while parked off-screen: the link is royal blue, which clears
+     4.5:1 on white but only reaches 3.9:1 on the sky wallpaper. */
+  background: var(--colorWhite);
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
 }
+
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
   padding: 0.5rem 0.75rem;
-  background: var(--color-accent);
-  color: var(--color-ink);
-  font-weight: 600;
-  border-radius: 0.375rem;
+  background: var(--colorWhite);
+  color: var(--colorRoyal);
+  font-weight: 700;
+  box-shadow: var(--bevelRaised);
 }
 
-/* Subtle starfield for the hero, drawn with gradients rather than an image. */
-.starfield {
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
-    radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
-    radial-gradient(1px 1px at 45% 70%, rgba(255, 255, 255, 0.3) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
-    radial-gradient(1px 1px at 12% 80%, rgba(255, 255, 255, 0.3) 50%, transparent 50%),
-    radial-gradient(1px 1px at 60% 90%, rgba(255, 255, 255, 0.25) 50%, transparent 50%),
-    radial-gradient(1200px 600px at 50% -10%, rgba(76, 201, 240, 0.14), transparent 70%);
-  background-repeat: no-repeat;
-}
+/* ======================================================= range inputs (demos) */
 
-/* Range inputs: Tailwind does not style these, and the demos lean on them. */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -99,29 +387,78 @@ input[type='range'] {
   cursor: pointer;
 }
 input[type='range']::-webkit-slider-runnable-track {
-  height: 0.3rem;
-  border-radius: 999px;
-  background: var(--color-surface-3);
+  height: 10px;
+  background: var(--colorWhite);
+  box-shadow: var(--bevelSunken);
 }
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  margin-top: -0.35rem;
-  height: 1rem;
-  width: 1rem;
-  border-radius: 999px;
-  background: var(--color-accent);
-  border: 2px solid var(--color-ink);
+  margin-top: -5px;
+  height: 20px;
+  width: 12px;
+  background: var(--colorChrome);
+  box-shadow: var(--bevelRaised);
 }
 input[type='range']::-moz-range-track {
-  height: 0.3rem;
-  border-radius: 999px;
-  background: var(--color-surface-3);
+  height: 10px;
+  background: var(--colorWhite);
+  box-shadow: var(--bevelSunken);
 }
 input[type='range']::-moz-range-thumb {
-  height: 1rem;
-  width: 1rem;
-  border: 2px solid var(--color-ink);
-  border-radius: 999px;
-  background: var(--color-accent);
+  height: 20px;
+  width: 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--colorChrome);
+  box-shadow: var(--bevelRaised);
+}
+
+input[type='checkbox'] {
+  accent-color: var(--colorRoyal);
+}
+
+/* ==================================================================== motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================================================== print */
+
+/* A recruiter may print a project page. Drop wallpaper and chrome, keep text. */
+@media print {
+  .skyDesktop {
+    background: none;
+  }
+
+  .noPrint {
+    display: none;
+  }
+
+  .retroWindow {
+    box-shadow: none;
+    border: 1px solid var(--colorBlack);
+    break-inside: avoid;
+  }
+
+  .sectionHeading {
+    color: var(--colorBlack);
+    text-shadow: none;
+  }
+
+  .titleBar {
+    background: none;
+    color: var(--colorBlack);
+    border-bottom: 1px solid var(--colorBlack);
+  }
 }

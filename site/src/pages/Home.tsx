@@ -9,21 +9,21 @@ import { Badge, Panel, SectionHeading, ExternalLink } from '../components/ui.tsx
   nothing and the styles would silently vanish.
 */
 const ACCENT_RING: Record<string, string> = {
-  accent: 'hover:border-accent/60',
-  warm: 'hover:border-warm/60',
-  good: 'hover:border-good/60',
+  accent: 'hover:border-[var(--colorRoyal)]',
+  warm: 'hover:border-[var(--colorPlum)]',
+  good: 'hover:border-[var(--colorRoyal)]',
 };
 
 const ACCENT_TITLE: Record<string, string> = {
-  accent: 'group-hover:text-accent',
-  warm: 'group-hover:text-warm',
-  good: 'group-hover:text-good',
+  accent: 'group-hover:text-[var(--colorRoyal)]',
+  warm: 'group-hover:text-[var(--colorPlum)]',
+  good: 'group-hover:text-[var(--colorRoyal)]',
 };
 
 const ACCENT_TEXT: Record<string, string> = {
-  accent: 'text-accent',
-  warm: 'text-warm',
-  good: 'text-good',
+  accent: 'text-[var(--colorRoyal)]',
+  warm: 'text-[var(--colorPlum)]',
+  good: 'text-[var(--colorRoyal)]',
 };
 
 const DEMO_LABEL: Record<string, string> = {
@@ -39,40 +39,40 @@ export default function Home() {
     <div className="space-y-20">
       {/* ---------------------------------------------------------------- hero */}
       <section className="starfield -mx-4 -mt-10 px-4 pb-4 pt-12 sm:-mt-14 sm:pt-20">
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent-dim">
+        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--colorInk)]">
           {PROFILE.location}
         </p>
-        <h1 className="max-w-3xl text-pretty text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className="max-w-3xl text-pretty text-4xl font-bold leading-[1.1] tracking-tight text-[var(--colorInk)] sm:text-5xl lg:text-6xl">
           {PROFILE.headline}
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-slate-300">
+        <p className="sunken mt-5 max-w-2xl text-pretty p-4 text-lg leading-relaxed text-[var(--colorBodyText)]">
           {PROFILE.subhead}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#work"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white"
+            className="retroButton glowButton"
           >
             See the work
           </a>
           <Link
             to="/about"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-surface-3"
+            className="retroButton"
           >
             About me
           </Link>
           {hasLink(PROFILE.links.resume) && (
             <a
               href={PROFILE.links.resume}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-surface-3"
+              className="retroButton"
             >
               Résumé (PDF)
             </a>
           )}
         </div>
 
-        <p className="mt-7 max-w-2xl text-sm leading-relaxed text-slate-400">
+        <p className="sunken mt-7 max-w-2xl p-4 text-sm leading-relaxed text-[var(--colorMutedText)]">
           Two of the three projects below have demos that run genuine simulation code client-side: one of them executes the project&rsquo;s own unmodified Python under WebAssembly. Nothing
           here is a screenshot pretending to be software.
         </p>
@@ -87,17 +87,17 @@ export default function Home() {
             <Link
               key={p.slug}
               to={`/projects/${p.slug}`}
-              className={`group flex flex-col rounded-xl border border-line/80 bg-surface/70 p-6 shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 ${ACCENT_RING[p.accent]}`}
+              className={`group flex flex-col border border-[var(--colorChromeShade)] bg-[var(--colorChrome)] p-6 transition-all hover:-translate-y-0.5 ${ACCENT_RING[p.accent]}`}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-slate-500">
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorMutedText)]">
                 {p.period} · {p.context}
               </p>
               <h3
-                className={`mt-2 text-balance text-xl font-semibold tracking-tight text-white transition-colors ${ACCENT_TITLE[p.accent]}`}
+                className={`mt-2 text-balance text-xl font-semibold tracking-tight text-[var(--colorInk)] transition-colors ${ACCENT_TITLE[p.accent]}`}
               >
                 {p.title}
               </h3>
-              <p className="mt-3 grow text-sm leading-relaxed text-slate-300">{p.blurb}</p>
+              <p className="mt-3 grow text-sm leading-relaxed text-[var(--colorBodyText)]">{p.blurb}</p>
 
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {p.stack.slice(0, 4).map((s) => (
@@ -122,8 +122,8 @@ export default function Home() {
         </SectionHeading>
         <div className="grid gap-5 md:grid-cols-2">
           <Panel>
-            <h3 className="mb-3 font-semibold text-white">Attribution</h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <h3 className="mb-3 font-semibold text-[var(--colorInk)]">Attribution</h3>
+            <p className="text-sm leading-relaxed text-[var(--colorBodyText)]">
               Two of these projects build on other people&rsquo;s code. The satellite drag solver
               extends a free-molecular-flow code written at CU Boulder&rsquo;s Laboratory for
               Atmospheric and Space Physics; the game is built on Unity&rsquo;s Essentials asset
@@ -136,8 +136,8 @@ export default function Home() {
             </p>
           </Panel>
           <Panel>
-            <h3 className="mb-3 font-semibold text-white">Limitations</h3>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <h3 className="mb-3 font-semibold text-[var(--colorInk)]">Limitations</h3>
+            <p className="text-sm leading-relaxed text-[var(--colorBodyText)]">
               Every project page ends with a list of what the work does not do: unmodelled physics,
               unfinished features, approximations in the browser demos. These are not in fine print.
               Research code that claims no limitations is research code nobody has interrogated.

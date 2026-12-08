@@ -103,3 +103,16 @@ Thumbs.db
 # VSCode
 # ---------------------------------------------------------------------------
 .vscode/
+
+# ---------------------------------------------------------------------------
+# Design source assets, kept locally but not tracked.
+# The site has its own copies of the two it actually needs:
+#   site/src/assets/pixelClouds.svg   (bundled by Vite)
+#   site/public/rubix-logo.png        (header + favicon)
+# retroPortfolio.css is a reference document; its tokens are ported into
+# site/src/index.css, which is the authoritative copy.
+# ---------------------------------------------------------------------------
+/RUBIX-LOGO.png
+/pixelClouds.svg
+/retroPortfolio.css
+
