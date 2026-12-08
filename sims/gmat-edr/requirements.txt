@@ -1,0 +1,11 @@
+numpy>=1.24
+colorednoise>=2.2
+
+# gmatpy is NOT installable via pip -- it ships inside a GMAT installation.
+# Copy or symlink a local GMAT R2026a install into GMAT/ (gitignored) at this
+# directory's root; config.py resolves gmatBinDir/gmatStartupFile relative to it.
+#
+# GMAT is required only for the full pipeline (truth propagation and the EDR
+# inversion). The browser demo on the portfolio site runs the GMAT-free subset
+# -- gnssMeasurement.py, noiseFilter.py, srpModel.py -- under Pyodide, using
+# browser/gravityShim.py in place of the gmatWrapper import. See README.md.

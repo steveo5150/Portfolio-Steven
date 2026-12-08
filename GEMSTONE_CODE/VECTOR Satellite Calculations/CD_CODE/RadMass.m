@@ -92,8 +92,15 @@ end
 % calculates minimum Cd for shape, then calculates surface area, to find
 % surface subtract sphere from original file, then just continually
 % increase surface area
-function [minCoeff, minSA] = getminCoeffSA()
-for 
+%
+% NOT IMPLEMENTED YET. This was left as a stub with an empty `for` header,
+% which is a parse error that stopped this whole file from loading. Kept as an
+% explicit stub so RadMass.m runs; it has no callers anywhere in CD_CODE.
+function [minCoeff, minSA] = getminCoeffSA() %#ok<DEFNU>
+    minCoeff = [];
+    minSA    = [];
+    error('getminCoeffSA:notImplemented', ...
+          'getminCoeffSA is not implemented yet.');
 end
 
 

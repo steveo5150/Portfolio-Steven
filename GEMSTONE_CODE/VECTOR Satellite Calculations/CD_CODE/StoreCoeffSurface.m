@@ -9,10 +9,15 @@
 % University of Maryland - College Park
 % Gemstone Team RUBIX
 
-%!!CAUTION!! using an existing filename WILL CORRUPT FILES !!CAUTION!!
+%Source mesh to rotate, EXCLUDING the .wrl extension. Read only.
+sourcefile = "1Usat/1UcubesimpleUpdate";
+
+%Base name for the rotated copies wrlrotator_mx writes. These go to generated/
+%(gitignored) rather than next to the source mesh, so a run cannot scatter
+%generated files through 1Usat/ or clobber the input. That is what the old
+%!!CAUTION!! warning here was about -- source and destination shared a base.
 global inputfile
-inputfile = "1Usat/1UcubesimpleUpdate"; %might change to just overwrite in wrlrotator
-%!!CAUTION!! using an existing filename WILL CORRUPT FILES !!CAUTION!!
+inputfile = "generated/1Ucube_sweep";
 
 %File Format Details
 %When using VRML 2.0/wrl 2.0, edit file as so:
@@ -34,15 +39,28 @@ degreeNumber = floor(totalDegrees / degreeDelta);
 global fileNumber digits
 fileNumber = totalDegrees/degreeDelta
 digits = ceil(log10(fileNumber))
-fin = sprintf("%s.wrl", inputfile);
-fout = inputfile;
 % --- Get script folder ---
-scriptFolder = pwd;
+scriptFolder = fileparts(mfilename('fullpath'));
 
 % --- Input and output files ---
-fin  = char(fullfile(scriptFolder, inputfile + '.wrl'));       % absolute path to input WRL
-fout = char(fullfile(scriptFolder, inputfile)); % absolute path to output WRL
-%creates files for input
+fin  = char(fullfile(scriptFolder, sourcefile + '.wrl')); % absolute path to source WRL
+fout = char(fullfile(scriptFolder, inputfile));           % absolute base path for rotated WRLs
+
+if ~isfile(fin)
+    error('StoreCoeffSurface:missingMesh', 'Source mesh not found: %s', fin);
+end
+
+% wrlrotator_mx opens its outputs with "w" and does not create directories.
+outDir = fileparts(fout);
+if ~isfolder(outDir)
+    mkdir(outDir);
+end
+
+% Hold the ABSOLUTE base path in the global so GetCoeffSurface finds the rotated
+% meshes regardless of pwd.
+inputfile = string(fout);
+
+%creates the rotated mesh copies the sweep reads back below
 databasefilename = "UPDATEDsimplesat1U.mat";
 wrlrotator_mx(fin,fout,degreeDelta,totalDegrees);
 

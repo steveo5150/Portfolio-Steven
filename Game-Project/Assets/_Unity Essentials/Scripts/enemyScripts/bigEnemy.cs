@@ -21,7 +21,10 @@ public class bigEnemy : MonoBehaviour
     public int damage = 15;
 
     // Private state
-    private int currentHealth;
+    // NOTE: there used to be a `currentHealth` field here, initialised in
+    // Start() and never decremented -- all damage goes through the shared
+    // healthManager component (HM) below, so this was dead state that looked
+    // authoritative. Health lives in exactly one place now.
     private Transform player;
     private CharacterController controller;
     private Vector3 velocity; // For gravity
@@ -39,7 +42,8 @@ public class bigEnemy : MonoBehaviour
 
     void Start()
     {
-        currentHealth = maxHealth;
+        if (HM != null)
+            HM.setMaxHealth(maxHealth);
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
             player = playerObj.transform;

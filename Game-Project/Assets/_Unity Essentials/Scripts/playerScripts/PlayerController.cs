@@ -26,9 +26,11 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        //initialize controller component and mouse settings
-        Cursor.lockState = CursorLockMode.Locked; // Lock the cursor to the center of the screen
-        Cursor.visible = false; // Hide the cursor
+        // NOTE: cursor lock is deliberately NOT requested here. Browsers only
+        // grant the Pointer Lock API in response to a user gesture, so calling
+        // it from Start() silently fails in a WebGL build and mouse look never
+        // works. It is requested on the first click instead (see Update), which
+        // behaves identically in a standalone build.
         controller = GetComponent<CharacterController>();
 
         healthManager.setMaxHealth(playerSettings.maxHealth); // Initialize health in health manager
@@ -39,6 +41,14 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Click anywhere to (re-)capture the mouse. This is the user gesture a
+        // browser requires before it will grant pointer lock, and it also
+        // covers the case where the player released the cursor with Tab.
+        if (Cursor.lockState != CursorLockMode.Locked && Input.GetMouseButtonDown(0))
+        {
+            LockCursor();
+        }
+
         if (controller.isGrounded)
         {
             jumpCount = 0; // Reset jump count when grounded
@@ -80,11 +90,13 @@ public class PlayerController : MonoBehaviour
         {
             velocity.y = playerSettings.fastFallVelocity;
         }
-        if (Input.GetKeyDown(KeyCode.Escape))
+        // Release the cursor. Uses Tab rather than Escape: in a browser, Escape
+        // is consumed by the Pointer Lock API itself to exit the lock, so the
+        // game never sees the keypress and the two mechanisms fight each other.
+        // (add pause menu functionality here)
+        if (Input.GetKeyDown(KeyCode.Tab))
         {
-            //add pause menu functionality here
-            Cursor.lockState = CursorLockMode.None; // Unlock the cursor
-            Cursor.visible = true; // Show the cursor
+            ReleaseCursor();
         }
         //gravity
         velocity.y += playerSettings.gravity * Time.deltaTime;
@@ -96,9 +108,14 @@ public class PlayerController : MonoBehaviour
         //move the player
         controller.Move(move * Time.deltaTime);
 
-        // Rotate the player based on mouse movement left and right
-        float mouseX = Input.GetAxis("Mouse X") * playerSettings.mouseSensitivity * Time.deltaTime;
-        transform.Rotate(0f, mouseX, 0f); // Rotate camera based on mouse movement
+        // Rotate the player based on mouse movement left and right. Gated on the
+        // cursor actually being captured, so the view does not lurch when the
+        // player has released the mouse or the browser has dropped the lock.
+        if (Cursor.lockState == CursorLockMode.Locked)
+        {
+            float mouseX = Input.GetAxis("Mouse X") * playerSettings.mouseSensitivity * Time.deltaTime;
+            transform.Rotate(0f, mouseX, 0f); // Rotate camera based on mouse movement
+        }
         //refill dashes
         if (dashCharges < playerSettings.maxDashCharges)
         {
@@ -116,6 +133,35 @@ public class PlayerController : MonoBehaviour
             dashRechargeTimer = 0f; // Reset timer if at max
         }
     }
+    // ---- cursor capture -----------------------------------------------------
+    // Kept in one place so the WebGL-specific rules live together: pointer lock
+    // needs a user gesture to acquire, and the browser can revoke it at any
+    // time (alt-tab, Escape, a dialog) without telling the game.
+
+    private void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void ReleaseCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    // Fired when the player tabs away and back. Unity reports the browser
+    // dropping pointer lock as a focus loss, so this is where the game learns
+    // the lock is gone; it shows the cursor rather than silently swallowing
+    // mouse input, and the click handler in Update re-captures on the way back.
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            ReleaseCursor();
+        }
+    }
+
     public void RefillDashCharge()
     {
         if (dashCharges < playerSettings.maxDashCharges)

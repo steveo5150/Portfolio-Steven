@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Content-Security-Policy.
+
+      GitHub Pages cannot set HTTP response headers, so this ships as a meta tag.
+      Consequences of meta-delivered CSP: `frame-ancestors`, `report-uri` and
+      HSTS are silently ignored here. HTTPS is enforced anyway because *.github.io
+      is on the browser HSTS preload list.
+
+      Notes on the specific relaxations, both of which are deliberate:
+        'wasm-unsafe-eval' - required by Pyodide to instantiate its WebAssembly
+                             module. It permits WASM compilation only, NOT
+                             JavaScript eval().
+        style-src 'unsafe-inline' - required by React inline style props and by
+                             Three.js / Recharts, which set element styles
+                             directly. Exposure is limited to CSS injection.
+
+      script-src deliberately has NO 'unsafe-inline'. That is the directive that
+      actually matters for XSS, and it is why vite.config.ts disables the module
+      preload polyfill (Vite injects that as an inline script).
+
+      cdn.jsdelivr.net is allowed in script-src and connect-src solely to load a
+      pinned Pyodide 314.0.8 plus its NumPy wheel.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net;
+        worker-src 'self' blob:;
+        connect-src 'self' https://cdn.jsdelivr.net;
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:;
+        media-src 'self';
+        font-src 'self';
+        frame-src 'self';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'none';
+        upgrade-insecure-requests
+      "
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1020" />
+
+    <title>Steven Lewis: Software & Simulation Engineering</title>
+    <meta
+      name="description"
+      content="Aerospace simulation and systems engineering portfolio: thermospheric density estimation from GNSS tracking, satellite drag modeling, and game systems programming. With demos that run in your browser."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Steven Lewis: Software & Simulation Engineering" />
+    <meta
+      property="og:description"
+      content="Orbital density estimation, satellite drag modeling, and game systems programming, with interactive demos that run real simulation code in your browser."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased">
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif">
+        <h1>Steven Lewis: portfolio</h1>
+        <p>
+          This site needs JavaScript for its interactive simulation demos. The
+          underlying source is browsable at
+          <a href="https://github.com/steveo5150/Portfolio-Steven">github.com/steveo5150/Portfolio-Steven</a>.
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

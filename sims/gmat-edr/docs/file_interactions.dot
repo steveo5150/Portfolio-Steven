@@ -1,0 +1,59 @@
+digraph FileInteractions {
+    bgcolor="white";
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#444444", penwidth=1.2];
+    edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.8];
+    labelloc="t";
+    label=<<FONT POINT-SIZE="20"><B>src/: file interactions</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#555555">who imports / calls whom</FONT>>;
+
+    GMAT [label="GMAT\n(gmatpy API)", shape=box3d, fillcolor="#eeeeee", color="#888888"];
+
+    config [label="config.py\nConfig (all settings)", fillcolor="#fde9d9"];
+
+    subgraph cluster_truth {
+        label="truth propagation";
+        style="dashed"; color="#999999"; fontname="Helvetica"; fontsize=12; fontcolor="#555555";
+        gmatWrapper [label="gmatWrapper.py\nGMATEngine\ngetGravityModel / getThirdBodyMu\ntruePoleUnitVectorEci\neciPositionToBodyFixedKm", fillcolor="#d9e8fd"];
+    }
+
+    subgraph cluster_orchestration {
+        label="orchestration";
+        style="dashed"; color="#999999"; fontname="Helvetica"; fontsize=12; fontcolor="#555555";
+        driver [label="driver.py\nwindowedDensitySim\nnoiseModelComparisonSim\n(noise injection lives here)", fillcolor="#fdf4d9"];
+    }
+
+    subgraph cluster_noise {
+        label="noise models";
+        style="dashed"; color="#999999"; fontname="Helvetica"; fontsize=12; fontcolor="#555555";
+        gnssMeasurement [label="gnssMeasurement.py\nPODNoiseModel (pink, primary)\nnoiseGaussianInjectorGNSS (simple)", fillcolor="#e3d9fd"];
+    }
+
+    subgraph cluster_edr {
+        label="EDR density extraction";
+        style="dashed"; color="#999999"; fontname="Helvetica"; fontsize=12; fontcolor="#555555";
+        densityExtraction [label="densityExtraction.py\nwindowEDRDensitySource.getDensities\n(energy calc, span select, invert)", fillcolor="#d9fde0"];
+        noiseFilter [label="noiseFilter.py\nextendedKalmanFilter\n(point-mass+J2 EKF)", fillcolor="#fdd9d9"];
+        srpModel [label="srpModel.py\nsrpAccelerationMps2\nshadowFactor", fillcolor="#fdd9d9"];
+    }
+
+    outputs [label="outputs/\nCSV: timeseries + summary", shape=note, fillcolor="#f0f0f0"];
+
+    config -> gmatWrapper [label="settings"];
+    config -> driver [label="settings"];
+    config -> gnssMeasurement [label="noise sigmas"];
+    config -> densityExtraction [label="settings"];
+    config -> noiseFilter [label="settings"];
+
+    gmatWrapper -> GMAT [label="gmat.Construct /\nSetup / Step"];
+
+    driver -> gmatWrapper [label="propagateDurationByReportStep()\n→ truth times/coords/densities"];
+    driver -> gnssMeasurement [label="measure(truePos,trueVel)\n→ noisy coords"];
+    driver -> densityExtraction [label="getDensities(times, coords)\n→ density estimates"];
+    driver -> outputs [label="writeSimOutput()"];
+
+    densityExtraction -> noiseFilter [label="filter(pos,vel,times)\n(skipped if applyNoiseFilter=False)"];
+    densityExtraction -> gmatWrapper [label="gravity model,\ntrue pole, body-fixed frame"];
+    densityExtraction -> srpModel [label="srpAccelerationMps2()"];
+    noiseFilter -> gmatWrapper [label="getGravityModel()\n(J2 term)"];
+}

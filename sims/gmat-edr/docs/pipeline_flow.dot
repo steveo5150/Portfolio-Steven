@@ -1,0 +1,47 @@
+digraph PipelineFlow {
+    bgcolor="white";
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#444444", penwidth=1.2];
+    edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.8];
+    labelloc="t";
+    label=<<FONT POINT-SIZE="20"><B>windowedDensitySim / noiseModelComparisonSim: step flow</B></FONT>>;
+
+    start [label="Config()", fillcolor="#fde9d9"];
+    propagate [label="GMATEngine.propagateDurationByReportStep()\nRK89, 20x20 JGM3 gravity, NRLMSISE-00 drag,\nSRP, Sun+Moon third-body\n→ times, coords (truth), truthDensities, thirdBodyKm", fillcolor="#d9e8fd"];
+
+    start -> propagate;
+
+    split [shape=diamond, label="one no-noise\ndiagnostic, then\nnOrbits trials", fillcolor="#f0f0f0"];
+    propagate -> split;
+
+    subgraph cluster_nonoise {
+        label="no-noise diagnostic (runs once)";
+        style="dashed"; color="#999999"; fontsize=12; fontcolor="#555555";
+        nn_est [label="windowEDRDensitySource(config,\napplyNoiseFilter=False)", fillcolor="#d9fde0"];
+        nn_get [label="getDensities(times, coordsFull)\nfilter SKIPPED - exact truth state used\nenergy calc → span select → density invert", fillcolor="#d9fde0"];
+        nn_cmp [label="alignToTruthMeanOverSpan()\ntruth averaged over each span's\nown [i0,i1] index range", fillcolor="#fdf4d9"];
+        nn_out [label="no-noise mean abs/pct error\n(~1-2%: pure EDR algorithm error)", fillcolor="#eafbea"];
+        nn_est -> nn_get -> nn_cmp -> nn_out;
+    }
+
+    subgraph cluster_noisy {
+        label="Monte Carlo loop, nOrbits times";
+        style="dashed"; color="#999999"; fontsize=12; fontcolor="#555555";
+        noise [label="noise model . measure(satPos, satVel)\nwindowedDensitySim: PODNoiseModel (pink)\nnoiseModelComparisonSim: BOTH models,\nsame seed per orbitIdx", fillcolor="#e3d9fd"];
+        noisy_coords [label="noisyCoordsFull\n(noisy pos/vel + true third-body cols)", fillcolor="#e3d9fd"];
+        n_est [label="windowEDRDensitySource(config)\napplyNoiseFilter=True (default)", fillcolor="#d9fde0"];
+        n_filter [label="noiseFilter.extendedKalmanFilter.filter()\npoint-mass+J2 EKF, forward-pass only", fillcolor="#fdd9d9"];
+        n_get [label="energy calc (true-pole v_rel, Jacobi energy,\nSRP + third-body non-drag power)\n→ span select → density invert", fillcolor="#d9fde0"];
+        n_cmp [label="alignToTruth()\nnearest-sample\n(span boundaries differ per noisy trial)", fillcolor="#fdf4d9"];
+        n_out [label="per-orbit + overall mean abs/pct error\n(noise effect + filter's own bias)", fillcolor="#fbeaea"];
+        noise -> noisy_coords -> n_est -> n_filter -> n_get -> n_cmp -> n_out;
+    }
+
+    split -> nn_est;
+    split -> noise;
+
+    write [label="writeSimOutput()\n*_timeseries.csv + *_summary.csv", fillcolor="#f0f0f0"];
+    nn_out -> write;
+    n_out -> write;
+}
