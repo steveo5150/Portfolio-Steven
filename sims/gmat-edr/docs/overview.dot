@@ -1,0 +1,18 @@
+digraph Overview {
+    bgcolor="white";
+    rankdir=LR;
+    fontname="Helvetica";
+    nodesep=0.7;
+    ranksep=0.8;
+    node [fontname="Helvetica", fontsize=14, shape=box, style="rounded,filled", color="#444444", penwidth=1.3, margin="0.25,0.2"];
+    edge [fontname="Helvetica", fontsize=11, color="#666666", arrowsize=0.9, penwidth=1.2];
+
+    truth    [label="Fly a realistic\nsatellite orbit\n\ngravity, drag, sunlight\npush, Sun+Moon pull", fillcolor="#d9e8fd"];
+    noise    [label="Pretend to track it\nwith real GPS\n\nGPS fixes are never\nperfectly exact", fillcolor="#e3d9fd"];
+    smooth   [label="Smooth out\nthe tracking noise\n\nblend the noisy fixes with\nwhat the orbit should\nlook like", fillcolor="#fdd9d9"];
+    estimate [label="Estimate the air density\nfrom how the orbit decays\n\nenergy quietly drained by\ndrag reveals it", fillcolor="#d9fde0"];
+    compare  [label="Check the estimate\nagainst the real density", fillcolor="#fdf4d9"];
+    score    [label="Report the accuracy\n\nas an error percentage", fillcolor="#f0f0f0"];
+
+    truth -> noise -> smooth -> estimate -> compare -> score;
+}
