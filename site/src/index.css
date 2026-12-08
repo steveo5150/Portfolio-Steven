@@ -54,7 +54,7 @@
 
   /* ---- Accents ----------------------------------------------------------- */
   --colorGold: #ffe45c;
-  --colorPink: #ffc6f4;
+  /* --colorPink was the glow button's fill; it is gold now. */
   --colorPlum: #8a0f8f; /* link hover. On white: 8.3:1 */
   --colorPhosphor: #5dff8a; /* demo screens. On black: 16.1:1 */
 
@@ -300,12 +300,12 @@ a.glowButton,
 a.glowButton:hover {
   background: linear-gradient(
     135deg,
-    var(--colorPink) 0%,
+    var(--colorGold) 0%,
     var(--colorWhite) 30%,
     var(--colorWhite) 70%,
-    var(--colorPink) 100%
+    var(--colorGold) 100%
   );
-  color: var(--colorRoyal); /* 9.5:1 on white, 6.6:1 on pink */
+  color: var(--colorRoyal); /* 9.5:1 on white, 7.5:1 on gold */
   font-weight: 700;
   text-decoration: underline;
   border: 2px dotted #6a6a6a;

@@ -44,7 +44,7 @@ export default function Layout() {
                 alt=""
                 width={36}
                 height={36}
-                className="size-9 shrink-0 border-2 border-black bg-black"
+                className="size-9 shrink-0 object-contain"
               />
               <span className="pixelFont truncate text-base font-bold text-[var(--colorInk)]">
                 {PROFILE.name}

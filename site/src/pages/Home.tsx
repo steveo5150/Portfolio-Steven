@@ -39,7 +39,7 @@ export default function Home() {
     <div className="space-y-20">
       {/* ---------------------------------------------------------------- hero */}
       <section className="starfield -mx-4 -mt-10 px-4 pb-4 pt-12 sm:-mt-14 sm:pt-20">
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--colorInk)]">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--colorInk)]">
           {PROFILE.location}
         </p>
         <h1 className="max-w-3xl text-pretty text-4xl font-bold leading-[1.1] tracking-tight text-[var(--colorInk)] sm:text-5xl lg:text-6xl">
@@ -89,7 +89,7 @@ export default function Home() {
               to={`/projects/${p.slug}`}
               className={`group flex flex-col border border-[var(--colorChromeShade)] bg-[var(--colorChrome)] p-6 transition-all hover:-translate-y-0.5 ${ACCENT_RING[p.accent]}`}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorMutedText)]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--colorMutedText)]">
                 {p.period} · {p.context}
               </p>
               <h3

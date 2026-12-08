@@ -41,7 +41,7 @@ export default function About() {
     <div className="space-y-16">
       <header>
         <h1 className="text-3xl font-bold tracking-tight text-[var(--colorInk)] sm:text-4xl">About</h1>
-        <p className="mt-2 font-mono text-sm text-[var(--colorMutedText)]">{PROFILE.location}</p>
+        <p className="mt-2 text-sm text-[var(--colorMutedText)]">{PROFILE.location}</p>
       </header>
 
       <section className="sunken max-w-3xl space-y-4 p-5">

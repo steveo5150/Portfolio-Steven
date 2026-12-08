@@ -194,7 +194,7 @@ export default function NoiseFilterLab() {
             />
 
             <hr className="border-[var(--colorChromeShade)]" />
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--colorInk)]">
               POD error model
             </p>
             <Slider
@@ -251,7 +251,7 @@ export default function NoiseFilterLab() {
             />
 
             <hr className="border-[var(--colorChromeShade)]" />
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--colorInk)]">
               Filter tuning
             </p>
             <Slider

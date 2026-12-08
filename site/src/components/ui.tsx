@@ -68,7 +68,7 @@ export function SectionHeading({
   return (
     <div className="mb-5">
       {kicker && (
-        <p className="termFont mb-1 text-sm uppercase tracking-widest text-[var(--colorInk)]">
+        <p className="mb-1 text-sm font-bold uppercase tracking-widest text-[var(--colorInk)]">
           {kicker}
         </p>
       )}

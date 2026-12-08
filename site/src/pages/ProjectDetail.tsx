@@ -31,7 +31,7 @@ export default function ProjectDetail() {
         <Link to="/" className="termFont text-xs font-bold text-[var(--colorInk)] hover:text-[var(--colorPlum)]">
           ← all work
         </Link>
-        <p className="mt-4 font-mono text-xs uppercase tracking-widest text-[var(--colorInk)]">
+        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-[var(--colorInk)]">
           {project.period} · {project.context}
         </p>
         <h1 className="mt-2 max-w-4xl text-pretty text-3xl font-bold leading-tight tracking-tight text-[var(--colorInk)] sm:text-4xl lg:text-5xl">
