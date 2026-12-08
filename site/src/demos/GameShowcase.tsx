@@ -97,18 +97,9 @@ export default function GameShowcase() {
             <p className="text-3xl" aria-hidden="true">
               🎮
             </p>
-            <p className="font-semibold text-slate-200">No capture committed yet</p>
+            <p className="font-semibold text-slate-200">Gameplay capture coming soon</p>
             <p className="max-w-lg text-sm leading-relaxed text-slate-400">
-              The four issues that stopped this project producing a working WebGL build are fixed
-              in the repository: the playable scene was missing from Unity&rsquo;s build settings,
-              pointer lock was requested on page load (which browsers reject without a user
-              gesture), the pause key collided with the browser&rsquo;s own use of Escape, and
-              there was no WebGL build profile. What is left is running the build itself from the
-              Unity editor.
-            </p>
-            <p className="max-w-lg text-xs leading-relaxed text-slate-500">
-              Until then, the code walkthrough below is the substance. I would rather show an
-              honest placeholder than a staged screenshot.
+              The code walkthrough below covers the combat systems in the meantime.
             </p>
           </div>
         )}

@@ -228,12 +228,13 @@ export const PROJECTS: Project[] = [
       'There is no main menu, pause menu, score, or win condition. The scene still carries its tutorial name.',
       'No combat audio is wired up. The footstep sounds in the project belong to an unused third-party controller.',
       'All visual and audio assets are third-party (Unity Essentials, Poly Haven). Screenshots show their art, not mine.',
-      'A playable WebGL build is not embedded yet: the four blockers that prevented it are fixed, but the build itself has to be produced from the Unity editor.',
+      'A playable in-browser build is not up yet.',
     ],
     repoPath: 'Game-Project',
     demoKind: 'video',
     demoTitle: 'Gameplay',
-    demoNote: 'Playable WebGL embed is wired up and waiting on a build.',
+    // demoNote omitted: the panel itself says what is coming, and repeating it
+    // here read as two "coming soon" lines stacked on top of each other.
     accent: 'good',
   },
 ];
