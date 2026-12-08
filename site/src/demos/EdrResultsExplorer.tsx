@@ -142,7 +142,7 @@ export default function EdrResultsExplorer() {
         <p className="mb-4 text-sm text-slate-400">
           One Monte Carlo trial, per density span, over a 6-hour arc. Truth is GMAT&rsquo;s own
           NRLMSISE-00 output; the estimate comes from inverting the drag energy loss. Note the
-          vertical scale — these are densities around 10⁻¹² kg/m³, about a quadrillionth of sea
+          vertical scale; these are densities around 10⁻¹² kg/m³, about a quadrillionth of sea
           level.
         </p>
         <div className="h-64 w-full">
@@ -189,8 +189,8 @@ export default function EdrResultsExplorer() {
         <h3 className="mb-1 font-semibold text-white">Signed error by span</h3>
         <p className="mb-4 text-sm text-slate-400">
           Same trial. Bars below the line are under-estimates, above are over-estimates. The error
-          is roughly symmetric about zero rather than biased one way, which is what you want to see
-          — it says the noise is scattering the estimate, not that the model is systematically
+          is roughly symmetric about zero rather than biased one way, which is what you want to
+          see; it says the noise is scattering the estimate, not that the model is systematically
           wrong.
         </p>
         <div className="h-56 w-full">
@@ -228,7 +228,7 @@ export default function EdrResultsExplorer() {
           Which noise model you assume changes the answer
         </h3>
         <p className="mb-4 text-sm text-slate-400">
-          Ten trials, each run <em>twice from the same seed</em> — once with simple isotropic
+          Ten trials, each run <em>twice from the same seed</em>: once with simple isotropic
           Gaussian error, once with the realistic POD model (anisotropic, AR(1)-correlated, pink
           along-track). Because the seed is shared, the difference between the two bars in a pair is
           attributable to noise-model structure rather than luck of the draw. That paired design is
@@ -262,7 +262,7 @@ export default function EdrResultsExplorer() {
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
             These are committed outputs from a local run of the full GMAT pipeline, not something
-            computed in your browser — the truth propagation needs GMAT. The command, the exact
+            computed in your browser: the truth propagation needs GMAT. The command, the exact
             config and the environment are recorded in{' '}
             <code className="font-mono text-xs">sims/gmat-edr/data/README.md</code>.
           </li>

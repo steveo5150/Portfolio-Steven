@@ -1,11 +1,11 @@
-# Steven G. Lewis — portfolio
+# Steven G. Lewis: portfolio
 
 **→ [steveo5150.github.io/Portfolio-Steven](https://steveo5150.github.io/Portfolio-Steven/)**
 
 Simulation and systems engineering work: thermospheric density estimation from
 GNSS tracking, free-molecular satellite drag modelling, and game combat systems.
 Two of the three projects have demos that run real simulation code in the
-browser — one of them executes this repository's own unmodified Python under
+browser: one of them executes this repository's own unmodified Python under
 WebAssembly.
 
 ## What is in here
@@ -13,7 +13,7 @@ WebAssembly.
 | Path | What it is |
 |---|---|
 | [`sims/gmat-edr/`](sims/gmat-edr/) | Thermospheric density estimation from GNSS tracking data, via an energy-dissipation-rate inversion. Python + GMAT. |
-| [`GEMSTONE_CODE/`](GEMSTONE_CODE/) | Free-molecular satellite drag solver. MATLAB + hand-written C++ MEX kernels. **Mostly third-party code — see [`GEMSTONE_CODE/NOTICE.md`](GEMSTONE_CODE/NOTICE.md).** |
+| [`GEMSTONE_CODE/`](GEMSTONE_CODE/) | Free-molecular satellite drag solver. MATLAB + hand-written C++ MEX kernels. **Mostly third-party code, see [`GEMSTONE_CODE/NOTICE.md`](GEMSTONE_CODE/NOTICE.md).** |
 | [`Game-Project/`](Game-Project/) | Arena shooter combat prototype. C# + Unity 6. |
 | [`site/`](site/) | The portfolio website itself. React + Vite + TypeScript + Tailwind. |
 
@@ -25,7 +25,7 @@ say on the front page rather than in a footnote:
 - The **drag solver**'s gas–surface-interaction physics was written by
   Marcin D. Pilinski at the Laboratory for Atmospheric and Space Physics,
   University of Colorado Boulder. My contribution is two C++ MEX performance
-  kernels and the analysis drivers on top of it — about 816 of roughly 2,150
+  kernels and the analysis drivers on top of it: about 816 of roughly 2,150
   lines.
 - The **game** contains no original art, audio, models or fonts. All of it is
   Unity's Essentials learning pack and Poly Haven. The gameplay code, prefabs,
@@ -59,11 +59,11 @@ live under `sims/`.
 
 Each project has its own prerequisites and its own README:
 
-- [`sims/gmat-edr/README.md`](sims/gmat-edr/README.md) — needs Python 3.9+ and a
+- [`sims/gmat-edr/README.md`](sims/gmat-edr/README.md): needs Python 3.9+ and a
   local GMAT R2026a install (not vendored; it is ~665 MB).
-- [`GEMSTONE_CODE/NOTICE.md`](GEMSTONE_CODE/NOTICE.md) — needs MATLAB and two
+- [`GEMSTONE_CODE/NOTICE.md`](GEMSTONE_CODE/NOTICE.md): needs MATLAB and two
   compiled MEX kernels.
-- [`Game-Project/WEBGL_BUILD.md`](Game-Project/WEBGL_BUILD.md) — needs Unity
+- [`Game-Project/WEBGL_BUILD.md`](Game-Project/WEBGL_BUILD.md): needs Unity
   6000.0.50f1.
 
 ## How the site is built and deployed
@@ -85,7 +85,7 @@ processed. The deliberate choices behind that:
 - **Every GitHub Action is pinned to a commit SHA**, not a mutable tag.
   `permissions: {}` at the workflow level, with `pages: write` scoped to the
   deploy job alone. Dependabot watches both npm and Actions.
-- **No contact email written into any page** — a `mailto:` on an indexed page
+- **No contact email written into any page**: a `mailto:` on an indexed page
   gets scraped within days. Contact routes through LinkedIn; the résumé PDF
   carries an address for anyone who prefers email.
 - **Pages enables itself.** The deploy job calls `configure-pages` with

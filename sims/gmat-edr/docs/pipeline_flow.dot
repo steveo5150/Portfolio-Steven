@@ -5,7 +5,7 @@ digraph PipelineFlow {
     node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#444444", penwidth=1.2];
     edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.8];
     labelloc="t";
-    label=<<FONT POINT-SIZE="20"><B>windowedDensitySim / noiseModelComparisonSim — step flow</B></FONT>>;
+    label=<<FONT POINT-SIZE="20"><B>windowedDensitySim / noiseModelComparisonSim: step flow</B></FONT>>;
 
     start [label="Config()", fillcolor="#fde9d9"];
     propagate [label="GMATEngine.propagateDurationByReportStep()\nRK89, 20x20 JGM3 gravity, NRLMSISE-00 drag,\nSRP, Sun+Moon third-body\n→ times, coords (truth), truthDensities, thirdBodyKm", fillcolor="#d9e8fd"];

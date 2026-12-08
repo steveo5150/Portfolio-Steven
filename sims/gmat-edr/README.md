@@ -6,7 +6,7 @@ method.
 
 Thermospheric density is the single largest uncertainty in LEO conjunction
 prediction and re-entry forecasting. The usual way to get at it from tracking
-data is to differentiate noisy positions to recover drag acceleration — which
+data is to differentiate noisy positions to recover drag acceleration, which
 amplifies measurement noise by 1/Δt. EDR sidesteps that: it differences the
 *specific orbital energy* across a whole orbit, so the drag signal
 (~80 J/kg/orbit) is comparable to the endpoint noise rather than buried under it.
@@ -15,18 +15,18 @@ amplifies measurement noise by 1/Δt. EDR sidesteps that: it differences the
 
 ## The pipeline
 
-1. **Truth propagation** — GMAT flies a 500 km ISS-like orbit with 20×20 JGM3
+1. **Truth propagation**: GMAT flies a 500 km ISS-like orbit with 20×20 JGM3
    gravity harmonics, NRLMSISE-00 drag, cannonball SRP, and Sun + Moon point
    masses. GMAT's own NRLMSISE-00 density at each step is recorded as ground
    truth.
-2. **Measurement simulation** — GNSS fixes are corrupted with a realistic
+2. **Measurement simulation**: GNSS fixes are corrupted with a realistic
    precise-orbit-determination error model: anisotropic radial / cross-track /
    along-track sigmas, AR(1) time correlation, and pink (1/f) noise on the
    along-track channel.
-3. **Noise filtering** — an extended Kalman filter with point-mass + J2
+3. **Noise filtering**: an extended Kalman filter with point-mass + J2
    dynamics, RK4 propagation of the state *and* its 6×6 state-transition matrix,
    and a Joseph-form covariance update.
-4. **EDR inversion** — compute Jacobi (rotating-frame specific orbital) energy at
+4. **EDR inversion**: compute Jacobi (rotating-frame specific orbital) energy at
    every sample, pick perigee-to-perigee spans, subtract the SRP and third-body
    *work integrals*, attribute the residual energy loss to drag, and invert:
 
@@ -34,7 +34,7 @@ amplifies measurement noise by 1/Δt. EDR sidesteps that: it differences the
    rho_eff = -2 * m * delta_eps_drag / integral( Cd * A * v_rel^3 dt )
    ```
 
-5. **Scoring** — compare the estimate against GMAT's truth density; report
+5. **Scoring**: compare the estimate against GMAT's truth density; report
    absolute (kg/m³) and percent error.
 
 Architecture and per-file call graph: [`docs/file_interactions.svg`](docs/file_interactions.svg).
@@ -45,7 +45,7 @@ Those diagrams are generated from the checked-in Graphviz sources
 
 ## Running it
 
-Requires a local GMAT R2026a install (not vendored — it is ~665 MB).
+Requires a local GMAT R2026a install (not vendored; it is ~665 MB).
 
 ```bash
 pip install -r requirements.txt
@@ -56,7 +56,7 @@ python3 driver.py --sim all                # default: every registered sim
 ```
 
 Imports are flat and sibling-relative (`from config import Config`), so you must
-`cd src` first — this is not an installable package.
+`cd src` first; this is not an installable package.
 
 Everything tunable lives in [`src/config.py`](src/config.py), across six nested
 config classes: spacecraft and orbit, force model, propagation, Monte Carlo,
@@ -72,8 +72,8 @@ go to `outputs/` (gitignored); curated runs used by the portfolio site live in
 
 ## Running the GMAT-free subset in a browser
 
-Three modules have no GMAT dependency at all — `gnssMeasurement.py`,
-`srpModel.py`, and `config.py` — and `noiseFilter.py` has exactly one import of
+Three modules have no GMAT dependency at all: `gnssMeasurement.py`,
+`srpModel.py`, and `config.py`, and `noiseFilter.py` has exactly one import of
 it (`from gmatWrapper import getGravityModel`), used for just three scalars: μ,
 Earth's equatorial radius, and J2 derived from the loaded C20 coefficient.
 
@@ -90,7 +90,7 @@ itself stays local.
 ## Status and roadmap
 
 Working: truth propagation, both GNSS noise models, the EKF, the EDR inversion,
-and the scoring harness. Two registered sims — `windowedDensity` (the full
+and the scoring harness. Two registered sims: `windowedDensity` (the full
 pipeline: one deterministic no-noise diagnostic plus N noisy Monte Carlo trials)
 and `noiseModelComparison` (each trial run twice from the *same* seed, once per
 noise model, isolating the effect of the noise model itself).
@@ -114,9 +114,8 @@ project, with one exception: the **pink (1/f) along-track noise component** in
 `gnssMeasurement.py` was contributed by a teammate. The project's git server is
 hosted by another team member (infrastructure; no code contribution).
 
-This directory is a vendored snapshot — it is not the upstream repository, and
+This directory is a vendored snapshot; it is not the upstream repository, and
 its history was intentionally not carried over. See
 [`../../ATTRIBUTIONS.md`](../../ATTRIBUTIONS.md).
 
-GMAT itself is NASA Goddard Space Flight Center, Apache License 2.0 —
-<https://gmat.gsfc.nasa.gov/>.
+GMAT itself is NASA Goddard Space Flight Center, Apache License 2.0: <https://gmat.gsfc.nasa.gov/>.

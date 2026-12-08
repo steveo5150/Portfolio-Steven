@@ -14,13 +14,13 @@ export const PROFILE = {
   /** Concrete and specific. Not "I turn ideas into reality". */
   headline: 'Simulation and systems engineer',
   subhead:
-    'I build simulation software for spacecraft — orbital mechanics, atmospheric drag, state estimation — and games when I want to think about systems instead of physics.',
+    'I build simulation software for spacecraft (orbital mechanics, atmospheric drag, state estimation) and games when I want to think about systems instead of physics.',
   location: 'University of Maryland, College Park',
 
   about: [
-    'I write the kind of software that has to agree with reality: orbital propagators, Kalman filters, drag models. Most of my work so far has been aerospace simulation for undergraduate research — estimating upper-atmosphere density from satellite tracking data, and modelling how a CubeSat’s drag changes as it tumbles.',
+    'I write the kind of software that has to agree with reality: orbital propagators, Kalman filters, drag models. Most of my work so far has been aerospace simulation for undergraduate research: estimating upper-atmosphere density from satellite tracking data, and modelling how a CubeSat’s drag changes as it tumbles.',
     'What I have learned to care about from that work is the unglamorous part: making sure the model you estimate with and the model you compare against cannot quietly disagree, knowing when a filter is making things worse, and being able to tell a real physics error from a measurement-methodology artifact. Several of the bugs described on this site were that second kind, and finding them taught me more than the features did.',
-    'Outside research I build game systems, mostly because combat design is a satisfyingly different flavour of the same problem — tune a number, watch an emergent consequence.',
+    'Outside research I build game systems, mostly because combat design is a satisfyingly different flavour of the same problem: tune a number, watch an emergent consequence.',
   ],
 
   links: {

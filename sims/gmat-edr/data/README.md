@@ -27,8 +27,8 @@ A reproducibility bug was fixed before these were generated: `apply_pink_noise`
 in `src/gnssMeasurement.py` was calling `colorednoise.powerlaw_psd_gaussian`
 without a `random_state`, so the pink component was drawn from numpy's *global*
 RNG rather than the seeded generator. Pink runs therefore did not reproduce
-under a fixed seed, and the paired-seed control in `noiseModelComparison` — whose
-entire purpose is that both arms see the same draw — was compromised for the
+under a fixed seed, and the paired-seed control in `noiseModelComparison`: whose
+entire purpose is that both arms see the same draw: was compromised for the
 pink arm. The seeded generator is now threaded through, and re-running the
 command above reproduces the numbers below exactly.
 
@@ -44,7 +44,7 @@ The gap between the no-noise and noisy cases is the real story: the EDR inversio
 itself is accurate to about 1.4% on this orbit, and essentially all remaining
 error is GNSS measurement noise propagating through the energy differencing.
 
-The Gaussian-vs-pink comparison is a paired-seed experiment — each trial runs
-twice from the *same* seed, once per noise model — so the difference between
+The Gaussian-vs-pink comparison is a paired-seed experiment: each trial runs
+twice from the *same* seed, once per noise model, so the difference between
 those two rows is attributable to noise-model structure rather than to luck of
 the draw.

@@ -196,7 +196,7 @@ export default function AttitudeExplorer() {
             <span className="font-semibold" style={{ color: SERIES[0] }}>
               Blue faces
             </span>{' '}
-            are windward — exactly the triangles the projected-area sum counts.{' '}
+            are windward: exactly the triangles the projected-area sum counts.{' '}
             <span className="font-semibold text-slate-300">Grey faces</span> are leeward and
             skipped. The arrow is the oncoming flow. Drag to orbit the camera; scroll to zoom.
           </p>
@@ -275,7 +275,7 @@ export default function AttitudeExplorer() {
           <MetricTile
             label="Ballistic coeff."
             value={atmos ? `${live.bc.toFixed(1)}` : '…'}
-            note="kg/m² — m / (Cd·A)"
+            note="kg/m²: m / (Cd·A)"
           />
           <MetricTile
             label="Drag accel."
@@ -290,7 +290,7 @@ export default function AttitudeExplorer() {
         <h3 className="mb-1 font-semibold text-white">Projected area across a yaw sweep</h3>
         <p className="mb-4 text-sm text-slate-400">
           At the current pitch and sideslip. The flat line is the equal-volume sphere, whose
-          projected area is the same from every direction — which is exactly why a sphere is the
+          projected area is the same from every direction, which is exactly why a sphere is the
           convenient baseline, and why a box is not.
         </p>
         <div className="h-56 w-full">
@@ -440,7 +440,7 @@ export default function AttitudeExplorer() {
         ) : (
           <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-line bg-surface-2/30">
             <p className="text-sm text-slate-500">
-              {mcRunning ? 'Drawing attitudes…' : 'Press run — it takes about a second.'}
+              {mcRunning ? 'Drawing attitudes…' : 'Press run; it takes about a second.'}
             </p>
           </div>
         )}
@@ -455,8 +455,7 @@ export default function AttitudeExplorer() {
           </li>
           <li>
             The projection and rotation math is my own C++ MEX code ported to TypeScript. The
-            drag coefficient uses the published Sentman closed form, implemented independently —
-            the upstream LASP solver is not reproduced here.
+            drag coefficient uses the published Sentman closed form, implemented independently: the upstream LASP solver is not reproduced here.
           </li>
           <li>
             The port is checked against Cauchy&rsquo;s surface-area theorem, which says the mean
@@ -467,7 +466,7 @@ export default function AttitudeExplorer() {
           </li>
           <li>
             The generated body is a few dozen triangles because a parametric box needs no more.
-            The research meshes it stands in for are around 4,900 triangles each — the algorithm
+            The research meshes it stands in for are around 4,900 triangles each: the algorithm
             is identical, the geometry is simpler.
           </li>
           <li>

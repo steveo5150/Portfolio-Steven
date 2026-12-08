@@ -31,9 +31,9 @@ const SKILLS: { group: string; items: string[] }[] = [
 
 export default function About() {
   useEffect(() => {
-    document.title = 'About — Steven Lewis';
+    document.title = 'About: Steven Lewis';
     return () => {
-      document.title = 'Steven Lewis — Software & Simulation Engineering';
+      document.title = 'Steven Lewis: Software & Simulation Engineering';
     };
   }, []);
 
@@ -83,7 +83,7 @@ export default function About() {
         </SectionHeading>
         <div className="max-w-2xl space-y-4">
           <p className="leading-relaxed text-slate-300">
-            There is deliberately no email address written on this page — a mailto link on an
+            There is deliberately no email address written on this page: a mailto link on an
             indexed page gets scraped within days. LinkedIn is the most reliable way to reach me;
             my résumé carries an email if you prefer that.
           </p>
@@ -125,7 +125,7 @@ export default function About() {
         <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-slate-300">
           <p>
             Static React, built with Vite and deployed to GitHub Pages by a GitHub Actions workflow.
-            No backend, no database, no analytics, no cookies, no third-party trackers — which means
+            No backend, no database, no analytics, no cookies, no third-party trackers, which means
             there is nothing here to breach and no personal data being processed.
           </p>
           <p>

@@ -45,7 +45,7 @@ const MODEL_LABEL: Record<ModelKey, string> = {
 
 const MODEL_SHORT: Record<ModelKey, string> = { pod: 'POD', gaussian: 'Gaussian' };
 
-/** POD gets slot 1, Gaussian slot 2 — fixed assignment, never reordered. */
+/** POD gets slot 1, Gaussian slot 2: fixed assignment, never reordered. */
 const MODEL_COLOR: Record<ModelKey, string> = {
   pod: SERIES[0],
   gaussian: SERIES[1],
@@ -335,7 +335,7 @@ export default function NoiseFilterLab() {
                   This runs the project&rsquo;s real Python
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  Not a reimplementation — the actual{' '}
+                  Not a reimplementation: the actual{' '}
                   <code className="font-mono text-xs text-slate-300">gnssMeasurement.py</code> and{' '}
                   <code className="font-mono text-xs text-slate-300">noiseFilter.py</code> from the
                   repository, executed under WebAssembly. Press run.
@@ -364,7 +364,7 @@ export default function NoiseFilterLab() {
                 />
                 <MetricTile
                   label="Runtime"
-                  value={elapsed != null ? `${(elapsed / 1000).toFixed(2)} s` : '—'}
+                  value={elapsed != null ? `${(elapsed / 1000).toFixed(2)} s` : '-'}
                   note="in-browser, per run"
                 />
               </div>
@@ -462,7 +462,7 @@ export default function NoiseFilterLab() {
                       <div className="flex justify-between gap-3 border-t border-line/70 pt-1">
                         <dt className="text-slate-300">Improvement</dt>
                         <dd className="font-mono font-semibold text-white">
-                          {r.improvement == null ? '—' : `${r.improvement.toFixed(2)}×`}
+                          {r.improvement == null ? '-' : `${r.improvement.toFixed(2)}×`}
                         </dd>
                       </div>
                     </dl>
@@ -481,7 +481,7 @@ export default function NoiseFilterLab() {
                   <p>
                     That is not a bug. This extended Kalman filter assumes measurement errors are
                     uncorrelated in time, and the POD model&rsquo;s along-track channel is the
-                    opposite of that — AR(1)-correlated with a 700 s decay time and pink 1/f
+                    opposite of that: AR(1)-correlated with a 700 s decay time and pink 1/f
                     shaping. Correlated error is indistinguishable from real spacecraft motion to a
                     filter built on a whiteness assumption, so it gets tracked rather than rejected.
                     Fixing it needs filter states that model the error process itself, which is the
@@ -494,8 +494,7 @@ export default function NoiseFilterLab() {
               <Panel>
                 <h3 className="mb-1 font-semibold text-white">Error by RIC axis</h3>
                 <p className="mb-4 text-sm text-slate-400">
-                  Decomposed into each sample&rsquo;s own radial / cross-track / along-track frame —
-                  the same frame the noise was injected in. The along-track asymmetry is the whole
+                  Decomposed into each sample&rsquo;s own radial / cross-track / along-track frame: the same frame the noise was injected in. The along-track asymmetry is the whole
                   point of modelling POD error anisotropically.
                 </p>
                 <div className="h-60 w-full">
@@ -613,8 +612,8 @@ export default function NoiseFilterLab() {
             dynamics mismodelling, which is a separate (and harder) question.
           </li>
           <li>
-            The full pipeline — 20×20 JGM3 gravity, NRLMSISE-00 drag, and the energy-dissipation
-            density inversion — needs GMAT, a 13&nbsp;MB native extension backed by about
+            The full pipeline: 20×20 JGM3 gravity, NRLMSISE-00 drag, and the energy-dissipation
+            density inversion: needs GMAT, a 13&nbsp;MB native extension backed by about
             665&nbsp;MB of ephemerides. That cannot run in WebAssembly, so it is not here.
           </li>
           <li>

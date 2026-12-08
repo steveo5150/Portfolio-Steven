@@ -111,7 +111,7 @@ export const fmtFixed =
   (digits: number, unit = '') =>
   (value: unknown, name: unknown): [string, string] => {
     const n = asNumber(value);
-    return [n === null ? '—' : `${n.toFixed(digits)}${unit}`, String(name ?? '')];
+    return [n === null ? '-' : `${n.toFixed(digits)}${unit}`, String(name ?? '')];
   };
 
 /** Tooltip value formatter: scientific notation plus a unit suffix. */
@@ -119,7 +119,7 @@ export const fmtSci =
   (digits = 2, unit = '') =>
   (value: unknown, name: unknown): [string, string] => {
     const n = asNumber(value);
-    return [n === null ? '—' : `${n.toExponential(digits)}${unit}`, String(name ?? '')];
+    return [n === null ? '-' : `${n.toExponential(digits)}${unit}`, String(name ?? '')];
   };
 
 /** Tooltip label formatter, e.g. `t = 42.0 min`. */

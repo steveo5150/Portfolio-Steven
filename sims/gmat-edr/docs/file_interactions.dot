@@ -5,7 +5,7 @@ digraph FileInteractions {
     node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#444444", penwidth=1.2];
     edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.8];
     labelloc="t";
-    label=<<FONT POINT-SIZE="20"><B>src/ — file interactions</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#555555">who imports / calls whom</FONT>>;
+    label=<<FONT POINT-SIZE="20"><B>src/: file interactions</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#555555">who imports / calls whom</FONT>>;
 
     GMAT [label="GMAT\n(gmatpy API)", shape=box3d, fillcolor="#eeeeee", color="#888888"];
 

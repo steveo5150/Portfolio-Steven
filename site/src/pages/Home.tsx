@@ -73,8 +73,7 @@ export default function Home() {
         </div>
 
         <p className="mt-7 max-w-2xl text-sm leading-relaxed text-slate-400">
-          Two of the three projects below have demos that run genuine simulation code client-side —
-          one of them executes the project&rsquo;s own unmodified Python under WebAssembly. Nothing
+          Two of the three projects below have demos that run genuine simulation code client-side: one of them executes the project&rsquo;s own unmodified Python under WebAssembly. Nothing
           here is a screenshot pretending to be software.
         </p>
       </section>
@@ -139,7 +138,7 @@ export default function Home() {
           <Panel>
             <h3 className="mb-3 font-semibold text-white">Limitations</h3>
             <p className="text-sm leading-relaxed text-slate-300">
-              Every project page ends with a list of what the work does not do — unmodelled physics,
+              Every project page ends with a list of what the work does not do: unmodelled physics,
               unfinished features, approximations in the browser demos. These are not in fine print.
               Research code that claims no limitations is research code nobody has interrogated.
             </p>

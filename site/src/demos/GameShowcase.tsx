@@ -28,7 +28,7 @@ const CODE_NOTES: { file: string; lines: string; what: string }[] = [
   {
     file: 'playerScripts/healthManager.cs',
     lines: '23–38',
-    what: 'The dash refund on kill — the three lines that turn dash from a button into an economy.',
+    what: 'The dash refund on kill: the three lines that turn dash from a button into an economy.',
   },
   {
     file: 'weaponScrpts/pistolCode.cs',
@@ -65,7 +65,7 @@ export default function GameShowcase() {
               */}
               <iframe
                 src={`${BASE}game/index.html`}
-                title="Arena shooter — playable WebGL build"
+                title="Arena shooter: playable WebGL build"
                 allow="fullscreen; autoplay"
                 className="size-full border-0"
               />
@@ -100,7 +100,7 @@ export default function GameShowcase() {
             <p className="font-semibold text-slate-200">No capture committed yet</p>
             <p className="max-w-lg text-sm leading-relaxed text-slate-400">
               The four issues that stopped this project producing a working WebGL build are fixed
-              in the repository — the playable scene was missing from Unity&rsquo;s build settings,
+              in the repository: the playable scene was missing from Unity&rsquo;s build settings,
               pointer lock was requested on page load (which browsers reject without a user
               gesture), the pause key collided with the browser&rsquo;s own use of Escape, and
               there was no WebGL build profile. What is left is running the build itself from the
@@ -148,7 +148,7 @@ export default function GameShowcase() {
 
       <Caveat title="About the visuals">
         <p>
-          Every texture, model, font, skybox and sound in this project is third-party — Unity&rsquo;s
+          Every texture, model, font, skybox and sound in this project is third-party: Unity&rsquo;s
           Essentials learning pack and Poly Haven. I wrote none of the art. What is mine is the
           gameplay code, the prefabs, the tuning assets and the encounter layout.
         </p>

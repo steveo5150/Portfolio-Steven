@@ -17,9 +17,9 @@ export default function ProjectDetail() {
   const project = slug ? bySlug(slug) : undefined;
 
   useEffect(() => {
-    if (project) document.title = `${project.title} — Steven Lewis`;
+    if (project) document.title = `${project.title}: Steven Lewis`;
     return () => {
-      document.title = 'Steven Lewis — Software & Simulation Engineering';
+      document.title = 'Steven Lewis: Software & Simulation Engineering';
     };
   }, [project]);
 

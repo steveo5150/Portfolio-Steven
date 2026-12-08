@@ -1,4 +1,4 @@
-# NOTICE — third-party code in this directory
+# NOTICE: third-party code in this directory
 
 **Most of the code in this directory is not mine.**
 
@@ -33,26 +33,26 @@ Gemstone Team RUBIX:
 
 **C++ MEX performance kernels** (these replaced pure-MATLAB hot paths):
 
-- `surfacegeometry_mx.cpp` — projects a single 3D triangle onto the plane normal
+- `surfacegeometry_mx.cpp`: projects a single 3D triangle onto the plane normal
   to a given flow direction, building an orthonormal basis from the velocity
   vector. Replaced `SURFACE_GEOMETRY2`, which was called once per triangle per
   atmospheric species per attitude.
-- `wrlrotator_mx.cpp` — emits rotated copies of a VRML mesh by stream-rewriting
+- `wrlrotator_mx.cpp`: emits rotated copies of a VRML mesh by stream-rewriting
   the vertex block in place and passing all other file content through unchanged.
 
 **MATLAB drivers** (these sit on top of `MAIN.m`):
 
-- `MonteCarlo.m` — Monte Carlo quantification of the error incurred by
+- `MonteCarlo.m`: Monte Carlo quantification of the error incurred by
   approximating a non-spherical CubeSat as a sphere, across all three rotational
   axes.
-- `StoreCoeffSurface.m` — builds a precomputed 4-D
+- `StoreCoeffSurface.m`: builds a precomputed 4-D
   `coeffSurfaceMatrix(pitch, yaw, sideslip, {area, C_D})` tensor, because the
   full attitude sweep is O(N³) and recomputation is intractable.
-- `AverageStoredValue.m` — averages a stored coefficient tensor.
-- `RadMass.m` — maximum spacecraft mass that still yields a detectable drag
+- `AverageStoredValue.m`: averages a stored coefficient tensor.
+- `RadMass.m`: maximum spacecraft mass that still yields a detectable drag
   signal, as a function of radius.
-- `SphereDrag.m` — drag force versus sphere diameter.
-- `TESTER.m` — smoke test.
+- `SphereDrag.m`: drag force versus sphere diameter.
+- `TESTER.m`: smoke test.
 
 Everything else in `CD_CODE/` is upstream. See
 [../ATTRIBUTIONS.md](../ATTRIBUTIONS.md) for the complete file-by-file list.
@@ -72,5 +72,5 @@ mex wrlrotator_mx.cpp
 
 `MonteCarlo.m` writes rotated mesh copies into a `generated/` subdirectory, which
 is gitignored. At the committed settings (`totalDegrees = 360`,
-`degreeDelta = 1`) that is 360 files of roughly 180 KB each — about 65 MB of
+`degreeDelta = 1`) that is 360 files of roughly 180 KB each: about 65 MB of
 scratch data. Lower `degreeDelta` resolution if you do not want that.
