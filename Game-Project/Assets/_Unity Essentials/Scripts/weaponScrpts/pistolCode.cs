@@ -5,7 +5,12 @@ public class pistolCode : MonoBehaviour
     public Transform firePoint; // Where the ray starts (assign gun barrel or camera in Inspector)
     public Transform cosmeticFirePoint; // Where the tracer starts
     public LayerMask hitMask; // What layers the pistol can hit (set in Inspector)
-    public int maxAmmo = 100; // Maximum ammo in the pistol
+    // The ammo cap lives in weaponData (the ScriptableObject), not here. There
+    // used to be a second `maxAmmo` field on this component that only the ammo
+    // pickup read, while everything else used weaponData.pistolAmmo -- two
+    // sources of truth that happened to hold the same value, so the bug was
+    // invisible until someone changed one of them.
+    public int MaxAmmo => weaponData.pistolAmmo;
     public int currentAmmo; // Current ammo in the pistol
     public weaponData weaponData; // Reference to weaponData ScriptableObject
     public playerUI playerUI; // Reference to player UI script

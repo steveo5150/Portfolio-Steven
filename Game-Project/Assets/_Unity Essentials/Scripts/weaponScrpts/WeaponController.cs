@@ -21,7 +21,11 @@ public class WeaponController : MonoBehaviour
 
     void EquipWeapon(int index)
     {
-        if (index > weapons.Length)
+        // `>=`, not `>`: a valid index runs 0..Length-1, so `index > Length`
+        // let index == Length through and indexed one past the end. Harmless
+        // while only 0 and 1 are ever passed, but it would have been an
+        // IndexOutOfRangeException the moment a third weapon was added.
+        if (index < 0 || index >= weapons.Length)
         {
             return;
         }

@@ -11,7 +11,7 @@ public class PistolAmmo : MonoBehaviour
         {
             // Find the pistolCode script on the player or their weapon
             pistolCode pistol = other.GetComponentInChildren<pistolCode>();
-            if (pistol != null && pistol.currentAmmo < pistol.maxAmmo)
+            if (pistol != null && pistol.currentAmmo < pistol.MaxAmmo)
             {
                 pistol.AddAmmo(ammoAmount);
 
