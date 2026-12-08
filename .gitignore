@@ -31,3 +31,69 @@ codegen/
 
 # Cloud based storage dotfile
 .MATLABDriveTag
+
+# Generated rotated meshes (output of wrlrotator_mx; see MonteCarlo.m)
+GEMSTONE_CODE/**/generated/
+
+# ---------------------------------------------------------------------------
+# Node / Vite (site/)
+# ---------------------------------------------------------------------------
+node_modules/
+site/dist/
+site/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# Generated at build time by site/scripts/bundle-engine.mjs from sims/.
+# The sources of truth are sims/gmat-edr/{src,browser}/ and sims/gmat-edr/data/.
+site/public/engine/
+site/public/data/edr-runs/
+
+# ---------------------------------------------------------------------------
+# Unity (Game-Project/)
+# ---------------------------------------------------------------------------
+Game-Project/[Ll]ibrary/
+Game-Project/[Tt]emp/
+Game-Project/[Oo]bj/
+Game-Project/[Bb]uild/
+Game-Project/[Bb]uilds/
+Game-Project/[Ll]ogs/
+Game-Project/[Uu]ser[Ss]ettings/
+Game-Project/[Mm]emoryCaptures/
+Game-Project/[Rr]ecordings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+
+# ---------------------------------------------------------------------------
+# Python (sims/)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local GMAT install (665 MB) and raw run output. Curated runs live in
+# sims/gmat-edr/data/ and ARE committed.
+sims/**/GMAT/
+sims/**/outputs/
+
+# ---------------------------------------------------------------------------
+# OS / editor cruft
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
