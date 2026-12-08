@@ -1,0 +1,33 @@
+version: 2
+
+# Actions are pinned to commit SHAs in the workflow, which is the right thing
+# for supply-chain safety but means they never update on their own. Dependabot
+# is what keeps those pins from going stale: it opens a visible PR with the new
+# SHA and the version comment updated.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: 'ci'
+    labels:
+      - dependencies
+
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: 'deps'
+    labels:
+      - dependencies
+    # Group the routine noise into one PR; let anything major stand alone so it
+    # gets looked at properly.
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
