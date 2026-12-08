@@ -78,8 +78,15 @@ def apply_ar1(noise, cfg):
     return correlated_noise
 
 
-def apply_pink_noise(noise):
-    pink = cn.powerlaw_psd_gaussian(exponent=1, size=len(noise))
+def apply_pink_noise(noise, rng=None):
+    # rng is threaded through to colorednoise explicitly. Without it,
+    # powerlaw_psd_gaussian draws from numpy's GLOBAL random state rather than
+    # the seeded Generator PODNoiseModel was constructed with -- which silently
+    # made every pink run non-reproducible, and (worse) broke the paired-seed
+    # control in noiseModelComparisonSim, where the whole point is that the
+    # gaussian and pink arms see the same draw so any difference is
+    # attributable to noise-model structure rather than luck.
+    pink = cn.powerlaw_psd_gaussian(exponent=1, size=len(noise), random_state=rng)
     return pink * np.std(noise)
 
 
@@ -115,7 +122,7 @@ class PODNoiseModel(MeasurementNoiseModel):
         radial, cross, along = generate_base_noise(N, self.cfg, self.rng)
 
         if self.cfg.pink_noise:
-            along = apply_pink_noise(along)
+            along = apply_pink_noise(along, self.rng)
 
         if self.cfg.ar1_correlation:
             radial = apply_ar1(radial, self.cfg)
